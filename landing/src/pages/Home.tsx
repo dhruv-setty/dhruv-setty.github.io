@@ -25,7 +25,7 @@ const TECH_POSTS: { slug: string; note: string }[] = [
 ];
 
 const andList = (xs: readonly string[]) =>
-  xs.length > 1 ? `${xs.slice(0, -1).join(", ").toLowerCase()} and ${xs[xs.length - 1]!.toLowerCase()}` : (xs[0] ?? "").toLowerCase();
+  xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : (xs[0] ?? "");
 
 function RepoLink({ p }: { p: Project }) {
   return (

@@ -212,7 +212,7 @@ export const PROJECTS: readonly Project[] = [
     group: "technical",
     label: "Self-directed study",
     built: "I designed hardware for a PCIe device front end, a DMA engine and a TLB. I tested them in simulation and synthesised them for a Lattice ECP5 FPGA.",
-    concepts: ["DMA memory isolation", "TLB shootdown", "Formal checking with TLA+"],
+    concepts: ["DMA memory isolation", "TLB shootdown", "formal checking with TLA+"],
     name: "PCIe, DMA and TLB hardware with formal checks",
     tag: "Hardware",
     summary:
@@ -231,7 +231,7 @@ export const PROJECTS: readonly Project[] = [
     group: "technical",
     label: "Self-directed study",
     built: "I specified and built Stage 2 address translation for an ARM hypervisor in Sail, TLA+ and SystemVerilog.",
-    concepts: ["Memory isolation between virtual machines", "Safe unmap order", "Preventing use-after-free"],
+    concepts: ["memory isolation between virtual machines", "safe unmap order", "preventing use-after-free"],
     name: "Stage 2 translation and TLB maintenance",
     tag: "Formal",
     summary:
@@ -250,7 +250,7 @@ export const PROJECTS: readonly Project[] = [
     group: "technical",
     label: "Self-directed study",
     built: "I built a small classifier that reads driver state from lane position on a microcontroller. All data is simulated.",
-    concepts: ["On-device processing", "Int8 quantisation", "Sparse model fitting on a host"],
+    concepts: ["on-device processing", "int8 quantisation", "sparse model fitting on a host"],
     why: "Processing on the device can limit what driving data leaves the car.",
     writeup: "/blog/lifting-spde-gmrf-gpu-edge/",
     name: "Driver-state detection from lane keeping on a microcontroller",
