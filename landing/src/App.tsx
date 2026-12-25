@@ -4,13 +4,11 @@ import BlogIndex from "./pages/BlogIndex";
 import PostPage from "./pages/PostPage";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
-import FastScroll from "./components/FastScroll";
 
 export default function App() {
   return (
     <>
     <ScrollToTop />
-    <FastScroll />
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/blog/" element={<BlogIndex />} />

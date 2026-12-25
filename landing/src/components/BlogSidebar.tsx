@@ -26,7 +26,7 @@ export default function BlogSidebar({ current, title = "Recent" }: { current?: s
             </li>
           ))}
         </ol>
-        <p className="blog-side__more"><Link to="/blog/" className="learn-more"><span>Learn more</span><span aria-hidden="true">↗</span></Link></p>
+        <p className="blog-side__more"><Link to="/blog/" className="learn-more"><span>All entries</span></Link></p>
       </details>
     </aside>
   );

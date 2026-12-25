@@ -1,96 +1,172 @@
-import Icon from "../components/Icon";
-import LearnMore from "../components/LearnMore";
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
-import { PROJECTS, SITE } from "../content/site";
-import { GREETING, STORY } from "../content/story";
-import ProjectPreview from "../components/ProjectPreview";
-import { LAB, LAB_ITEMS } from "../content/lab";
+import { ABOUT, AREAS, EDUCATION, EXPERIENCE, PROJECTS, SITE, type Project } from "../content/site";
+import { findPost, formatShortDate } from "../content/posts";
 
-const IDENTITY_TAGS = ["IAM", "IGA", "BAU", "Homelab"];
-import BlogSidebar from "../components/BlogSidebar";
-import HopGreeting from "../components/HopGreeting";
-import Reveal from "../components/Reveal";
+// Selected work on Home, in reading order. Technical work sits lower in a compact list.
+const SELECTED = ["iiq-legacy-fs", "entra-sssd", "bau-lab"];
+
+// Journal posts shown on Home, with a short note on the regulatory angle.
+const WRITING: { slug: string; note: string }[] = [
+  {
+    slug: "from-intent-to-evidence",
+    note: "How identity controls can leave proof behind, so a claim about access is backed by the system that holds it.",
+  },
+  {
+    slug: "zero-trust-in-silicon-cobalt-200-neoverse-gdpr",
+    note: "An opinion on GDPR Articles 25 and 32: hardware security features count as evidence only once they are checked on the platform.",
+  },
+];
+
+// Technical write-ups that are not tied to a project card.
+const TECH_POSTS: { slug: string; note: string }[] = [
+  { slug: "hidden-states-behavioural-time-series", note: "Modelling driver behaviour with regimes, drift and a forward filter. Simulated data." },
+];
+
+function RepoLink({ p }: { p: Project }) {
+  return (
+    <a className="law-work__repo" href={p.href} target="_blank" rel="noopener">
+      View repository on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  );
+}
 
 export default function Home() {
-  const story = STORY.trim();
-  const [showAllOther, setShowAllOther] = useState(false);
-  const other = PROJECTS.filter((p) => !IDENTITY_TAGS.includes(p.tag));
+  const selected = SELECTED.map((s) => PROJECTS.find((p) => p.slug === s)).filter((p): p is Project => !!p);
+  const technical = PROJECTS.filter((p) => p.group === "technical");
+  const writing = WRITING.map((w) => ({ ...w, post: findPost(w.slug) })).filter((w) => w.post);
+  const techPosts = TECH_POSTS.map((w) => ({ ...w, post: findPost(w.slug) })).filter((w) => w.post);
   return (
     <>
-      <main id="main" className="page page--home fade-in">
-        <Reveal />
-        <section className="hero hero--plain phase phase--one" aria-labelledby="hero-h">
-          {SITE.location ? <p className="eyebrow">{SITE.location}</p> : null}
-          <h1 id="hero-h" className="hero__name" aria-label={SITE.name}>
-            <span className="hero__word hero__first" aria-hidden="true">{SITE.name.split(" ")[0]}</span>{" "}
-            <span className="hero__word hero__last" aria-hidden="true">{SITE.name.split(" ").slice(1).join(" ")}</span>
-          </h1>
-          <div className="hero__lede">
-            <p className="hero__positioning">{SITE.positioning}</p>
-          </div>
-          <div className="actions">
-            <a className="button" href="#contact">Get in touch</a>
+      <main id="main" className="law">
+        <a className="skip-link" href="#about">Skip to content</a>
+
+        <section className="law-hero" aria-labelledby="hero-h">
+          <h1 id="hero-h" className="law-hero__name">{SITE.name}</h1>
+          <p className="law-hero__title">{SITE.positioning}</p>
+          <p className="law-hero__affil">{SITE.affiliation}</p>
+          <div className="law-hero__actions">
+            <a className="law-btn" href="#contact">Get in touch</a>
             {SITE.resume ? (
-              <a className="button button--ghost" href={SITE.resume} target="_blank" rel="noopener">View resume</a>
+              <a className="law-btn law-btn--ghost" href={SITE.resume} target="_blank" rel="noopener">CV</a>
             ) : null}
           </div>
         </section>
 
-        <div className="blog-shell home-shell">
-          <div className="blog-main">
-            <section id="about" className="section panel journal-panel home-panel about" aria-labelledby="about-h">
-              <header className="panel__head"><h2 id="about-h" className="section__title">About</h2></header>
-              <div className="about__story">
-                {GREETING ? <HopGreeting text={GREETING} /> : null}
-                {story ? story.split("\n\n").map((para) => (
-                  <p key={para.slice(0, 24)}>
-                    {para.split(/(asking why)/).map((part, i) => (part === "asking why" ? <span key={i}>asking <em className="about__why">why</em></span> : part))}
-                  </p>
-                )) : null}
-              </div>
+        <section id="purpose" className="law-section" aria-labelledby="purpose-h">
+          <h2 id="purpose-h" className="law-section__title">Purpose</h2>
+          <p className="law-purpose">{SITE.purpose}</p>
+        </section>
 
-              <div id="work" className="home-projects" role="region" aria-labelledby="work-h">
-                <header className="panel__head"><h2 id="work-h" className="section__title">Projects</h2></header>
-                <div className="preview-feed">
-                  {PROJECTS.filter((p) => IDENTITY_TAGS.includes(p.tag)).map((p) => <ProjectPreview key={p.slug} project={p} />)}
-                </div>
-                <div className="lab-block" role="region" aria-labelledby="lab-h">
-                  <h3 id="lab-h" className="home-projects__sub">{LAB.title}</h3>
-                  <p className="home-projects__intro">{LAB.intro}</p>
-                  <div className="x-projects">
-                    {LAB_ITEMS.map((item) => (
-                      <figure key={item.slug} className="x-project">
-                        <a className="x-project__frame" href={item.cover.replace(/\.webp$/, ".png")} target="_blank" rel="noopener" aria-label={`Open full size: ${item.title}`} title="Open full size"><Icon name={item.icon} /></a>
-                        <figcaption><h4>{item.title}</h4><p>{item.summary}</p><LearnMore title={item.title} icon={item.icon} kicker="Service Desk Home Lab" body={item.summary} links={[{ label: "Open full size", href: item.png }, { label: "View the lab on GitHub", href: LAB.href }]} /></figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                  <p className="lab-block__link"><a className="btn" href={LAB.href} target="_blank" rel="noopener">{LAB.linkText}</a></p>
-                </div>
-                <h3 className="home-projects__sub">Other work</h3>
-                <p className="home-projects__intro">Research outside my day-to-day support work: ARM hardware and formal verification, where the core question is still who can reach what.</p>
-                <div className="preview-feed" id="other-work-feed">
-                  {(showAllOther ? other : other.slice(0, 1)).map((p) => <ProjectPreview key={p.slug} project={p} />)}
-                </div>
-                {!showAllOther && other.length > 1 ? (
-                  <button type="button" className="home-projects__more" onClick={() => setShowAllOther(true)} aria-label={`Show ${other.length - 1} more`} aria-expanded="false" aria-controls="other-work-feed">
-                    <span aria-hidden="true">&middot;&middot;&middot;</span>
-                  </button>
-                ) : null}
-              </div>
-            </section>
-
+        <section id="about" className="law-section" aria-labelledby="about-h">
+          <h2 id="about-h" className="law-section__title">About</h2>
+          <div className="law-prose">
+            {ABOUT.split("\n\n").map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
           </div>
-          <BlogSidebar title="Recent writing" />
-          <section id="contact" className="section panel journal-panel home-panel contact" aria-labelledby="contact-h">
-            <header className="panel__head"><h2 id="contact-h" className="section__title">Get in touch</h2></header>
-            <div className="contact__body">
-              <ContactForm />
-            </div>
-          </section>
-        </div>
+        </section>
+
+        <section id="areas" className="law-section" aria-labelledby="areas-h">
+          <h2 id="areas-h" className="law-section__title">Areas of interest</h2>
+          <ul className="law-areas">
+            {AREAS.map((a) => (
+              <li key={a.title} className="law-area">
+                <h3 className="law-area__title">{a.title}</h3>
+                <p className="law-area__body">{a.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="education" className="law-section" aria-labelledby="education-h">
+          <h2 id="education-h" className="law-section__title">Education</h2>
+          <ul className="law-entries">
+            {EDUCATION.map((e) => (
+              <li key={e.place} className="law-entry">
+                <div className="law-entry__head">
+                  <h3 className="law-entry__title">{e.place}</h3>
+                  <span className="law-entry__when">{e.when}</span>
+                </div>
+                <p className="law-entry__sub">{e.detail}</p>
+                <p className="law-entry__where">{e.where}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="experience" className="law-section" aria-labelledby="experience-h">
+          <h2 id="experience-h" className="law-section__title">Experience</h2>
+          <ul className="law-entries">
+            {EXPERIENCE.map((e) => (
+              <li key={e.role} className="law-entry">
+                <div className="law-entry__head">
+                  <h3 className="law-entry__title">{e.role}</h3>
+                  {e.when ? <span className="law-entry__when">{e.when}</span> : null}
+                </div>
+                <p className="law-entry__sub">{e.org}</p>
+                <p className="law-entry__body">{e.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="work" className="law-section" aria-labelledby="work-h">
+          <h2 id="work-h" className="law-section__title">Selected work</h2>
+          <ul className="law-work">
+            {selected.map((p) => (
+              <li key={p.slug} className="law-work__item">
+                {p.area ? <p className="law-work__area">{p.area}</p> : null}
+                <h3 className="law-work__title">
+                  <a href={p.href} target="_blank" rel="noopener">{p.name}<span className="visually-hidden"> (opens in a new tab)</span></a>
+                </h3>
+                <p className="law-work__body">{p.angle ?? p.summary}</p>
+                <p className="law-work__links">
+                  <RepoLink p={p} />
+                  {p.writeup ? <Link className="law-work__repo" to={p.writeup}>Read the write-up</Link> : null}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="writing" className="law-section" aria-labelledby="writing-h">
+          <h2 id="writing-h" className="law-section__title">Writing</h2>
+          <ul className="law-writing">
+            {writing.map(({ slug, note, post }) => (
+              <li key={slug} className="law-writing__item">
+                <h3 className="law-writing__title"><Link to={`/blog/${slug}/`}>{post!.title}</Link></h3>
+                <p className="law-writing__body">{note}</p>
+                <p className="law-writing__meta"><time dateTime={post!.date}>{formatShortDate(post!.date)}</time></p>
+              </li>
+            ))}
+          </ul>
+          <p className="law-more"><Link to="/blog/">All journal entries</Link></p>
+        </section>
+
+        <section id="technical" className="law-section law-section--minor" aria-labelledby="technical-h">
+          <h2 id="technical-h" className="law-section__title law-section__title--minor">Technical work</h2>
+          <ul className="law-tech">
+            {technical.map((p) => (
+              <li key={p.slug}>
+                <a href={p.href} target="_blank" rel="noopener">{p.name}<span className="visually-hidden"> (opens in a new tab)</span></a>
+                <span className="law-tech__note">{p.angle ?? p.summary}</span>
+                {p.writeup ? <Link className="law-tech__extra" to={p.writeup}>Write-up</Link> : null}
+              </li>
+            ))}
+            {techPosts.map(({ slug, note, post }) => (
+              <li key={slug}>
+                <Link to={`/blog/${slug}/`}>{post!.title.split(":")[0]}</Link>
+                <span className="law-tech__note">{note}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" className="law-section" aria-labelledby="contact-h">
+          <h2 id="contact-h" className="law-section__title">Contact</h2>
+          <p className="law-contact__line">For study, internship or research conversations, send a message here or reach me on LinkedIn.</p>
+          <ContactForm />
+        </section>
       </main>
       <Footer />
     </>

@@ -33,7 +33,7 @@ export default function Header() {
         <SiteSearch onPick={() => setOpen(false)} tabIndex={open ? 0 : -1} />
         <Link to="/" tabIndex={open ? 0 : -1} aria-current={pathname === "/" ? "page" : undefined} onClick={close}>Home</Link>
         <Link to="/blog/" tabIndex={open ? 0 : -1} aria-current={pathname.startsWith("/blog") ? "page" : undefined} onClick={close}>Journal</Link>
-        {SITE.resume ? <a href={SITE.resume} target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>Resume</a> : null}
+        {SITE.resume ? <a href={SITE.resume} target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>CV</a> : null}
       </nav>
     </header>
   );

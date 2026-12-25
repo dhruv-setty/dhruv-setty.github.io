@@ -1,28 +1,30 @@
 export const SITE = {
   name: "Dhruv Setty",
-  positioning: "IT Support & Identity Administration",
-  focus: "I design access controls across hybrid Entra ID and Active Directory, and back every one with evidence an auditor can test.",
+  positioning: "Law Student, Regulatory Law and Technology",
+  affiliation: "University of Waikato, Hamilton, New Zealand",
+  purpose:
+    "I study how the law governs technology. My focus is regulatory law: privacy and data protection, cybersecurity duties, AI accountability and the evidence organisations need to show they complied. Six years in IT support and identity administration taught me how systems really work, and I use that to read them the way a regulator or auditor would.",
   url: "https://dhruv-setty.github.io",
   description:
-    "Dhruv Setty works in IT support and identity administration in New Zealand, across Microsoft Entra ID and Active Directory.",
+    "Dhruv Setty is a law student at the University of Waikato in Hamilton, New Zealand, focused on regulatory law and technology: privacy, cybersecurity, AI governance and compliance evidence.",
   contact: [
     { label: "GitHub", text: "GitHub", href: "https://github.com/dhruv-setty", icon: "/icons/github.svg" },
     { label: "LinkedIn", text: "LinkedIn", href: "https://www.linkedin.com/in/dhruv--setty", icon: "/icons/linkedin.svg" },
     { label: "Substack", text: "Substack", href: "https://substack.com/@dhruvsetty", icon: "/icons/substack.svg" },
+    { label: "Buy me a coffee", text: "Buy me a coffee", href: "https://buymeacoffee.com/dhruvsetty", icon: "" },
   ],
   location: "",
   // Cloudflare Worker that relays the contact form to Resend. Empty disables sending.
   contactEndpoint: "https://dhruv-contact.itsdhruvsetty.workers.dev/",
   photo: { src: "/dhruv.webp", alt: "Dhruv Setty", width: 400, height: 400 },
-  // Resume PDF hosted on the site. Empty hides the link.
+  // CV PDF hosted on the site. Empty hides the link.
   resume: "/Dhruv_Setty_Resume.pdf",
   // Supabase Realtime for the avatar stack. Publishable key only; empty hides other readers.
   supabaseUrl: "https://gsluekbphbusnaguqeol.supabase.co",
   supabaseKey: "sb_publishable_LfQ_ECqRy0NFRcYTvarw5A_lrAdimGS",
-  // Cloudflare Worker that relays avatar questions to Claude. Empty uses the scripted Q&A.
+  // Cloudflare Worker that relays avatar questions. Not used on the site.
   avatarEndpoint: "https://dhruv-avatar.itsdhruvsetty.workers.dev/",
-  // Buy Me a Coffee or Ko-fi page. Empty hides the button.
-  coffee: "",
+  coffee: "https://buymeacoffee.com/dhruvsetty",
   // Existing MkDocs pages, served from the same site. Plain links, not router links.
   docs: [
     { text: "Overview", href: "/overview/" },
@@ -31,6 +33,70 @@ export const SITE = {
     { text: "Deployment & Hardening", href: "/deployment/" },
   ],
 } as const;
+
+// About, as short paragraphs (split on blank lines).
+export const ABOUT = `I am a law student at the University of Waikato, Te Piringa Faculty of Law, in Hamilton. My Diploma in Law runs from 2027 to 2028.
+
+Before law, I spent about six years in IT support and service desk work. I worked on temporary contracts through Randstad for enterprise and government clients. I also built identity and access management labs in Microsoft Entra ID and Active Directory, covering access reviews, separation of duties and audit evidence.
+
+I now work in customer service at NZ Post, where identity checks and escalation procedures are part of every shift.
+
+That work kept raising legal questions. Who may see this record? What does the Privacy Act require when access goes wrong? What proof shows an organisation followed the rules? I came to law to study those questions properly.`;
+
+export const AREAS = [
+  {
+    title: "Privacy and data protection",
+    body: "The Privacy Act 2020 and its Information Privacy Principles, the GDPR, and how organisations collect, use, share and protect personal information.",
+  },
+  {
+    title: "Technology regulation and AI governance",
+    body: "How law and regulators respond to automated decisions, algorithmic accountability and new digital services.",
+  },
+  {
+    title: "Cybersecurity and digital identity law",
+    body: "Security safeguards, access control duties, digital identity and the consumer protections that apply when systems fail.",
+  },
+  {
+    title: "Compliance and audit evidence",
+    body: "How organisations prove they followed the rules: records, access reviews, separation of duties and evidence an auditor can test.",
+  },
+] as const;
+
+export const EDUCATION = [
+  {
+    place: "University of Waikato",
+    detail: "Diploma in Law, Te Piringa Faculty of Law. First year starts March 2027.",
+    when: "2027 to 2028",
+    where: "Hamilton",
+  },
+] as const;
+
+export const EXPERIENCE = [
+  {
+    role: "Customer Service",
+    org: "NZ Post",
+    when: "Current",
+    body: "Identity checks, escalation procedures and careful handling of customer records.",
+  },
+  {
+    role: "IT Support and Service Desk",
+    org: "Randstad, temporary contracts",
+    when: "2019 to 2025",
+    body: "Enterprise and government clients. Work followed set procedures, kept accurate records and handled confidential information.",
+  },
+  {
+    role: "Identity and Access Management Labs",
+    org: "Independent study",
+    when: "",
+    body: "Microsoft Entra ID and Active Directory labs on access reviews, separation of duties and audit evidence.",
+  },
+  {
+    role: "Hospitality",
+    org: "Various venues",
+    when: "",
+    body: "Client care, teamwork and steady service under pressure.",
+  },
+] as const;
 
 export const FOCUS = [
   {
@@ -65,6 +131,14 @@ export type Project = {
   href: string;
   // Private repository: title is not a link and the meta line says so.
   private?: boolean;
+  // "regulatory" shows under Selected work on Home; "technical" in the smaller Technical work list.
+  group: "regulatory" | "technical";
+  // Regulatory angle shown on Home (one or two lines). Falls back to summary.
+  angle?: string;
+  // Short area label shown above the title on Home.
+  area?: string;
+  // Optional write-up on the Journal.
+  writeup?: string;
   extra?: { label: string; href: string }[];
   // Shown in place of the destination line on Home: each label links to its own page.
   meta?: { label: string; href: string }[];
@@ -75,6 +149,9 @@ export type Project = {
 export const PROJECTS: readonly Project[] = [
   {
     slug: "entra-sssd",
+    group: "regulatory",
+    area: "Access control",
+    angle: "Puts Linux sign-ins under the same multi-factor and Conditional Access rules as the rest of an organisation. One access policy, applied everywhere, is easier to prove to an auditor.",
     name: "Entra ID sign in for Debian with SSSD",
     tag: "IAM",
     summary:
@@ -90,6 +167,9 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "bau-lab",
+    group: "regulatory",
+    area: "Records and procedure",
+    angle: "Joiner, mover and leaver tasks practised on a test domain. Each change closes with a checked log entry, the kind of record a privacy or security review relies on.",
     name: "IT support home lab",
     tag: "Homelab",
     summary:
@@ -99,6 +179,10 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "iiq-legacy-fs",
+    group: "regulatory",
+    area: "Access review",
+    angle: "Brings old file shares under request, approval and periodic review. Every account and folder is marked as a match, excess, missing or divergent: what an auditor needs to see.",
+    writeup: "/blog/from-intent-to-evidence/",
     name: "Identity governance for legacy Linux file shares",
     tag: "IGA",
     summary:
@@ -114,6 +198,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "pcie-dma-tlb",
+    group: "technical",
+    angle: "Hardware design for a PCIe device, a DMA engine and a TLB, with a formal model of safe memory unmapping.",
     name: "PCIe, DMA and TLB hardware with formal checks",
     tag: "Hardware",
     summary:
@@ -129,6 +215,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "stage2-tlb",
+    group: "technical",
+    angle: "Address translation for an ARM hypervisor, specified in Sail and TLA+ and built in SystemVerilog.",
     name: "Stage 2 translation and TLB maintenance",
     tag: "Formal",
     summary:
@@ -144,6 +232,9 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "spde-gmrf",
+    group: "technical",
+    angle: "A small classifier on a microcontroller that reads driver state from lane position. Simulated data.",
+    writeup: "/blog/lifting-spde-gmrf-gpu-edge/",
     name: "Driver-state detection from lane keeping on a microcontroller",
     tag: "Embedded",
     summary:
@@ -155,7 +246,7 @@ export const PROJECTS: readonly Project[] = [
       "Route model fitted on the host from 200 sensors; reordering the sparse solve cuts stored values from 45,258 to 11,378. CUDA path compiles and has not been run on a GPU.",
     ],
     cover: "/covers/project-spde-gmrf.webp",
-    href: "/blog/lifting-spde-gmrf-gpu-edge/",
+    href: "https://github.com/dhruv-setty/split-spde-gmrf-inference-for-lane-perception",
     meta: [
       { label: "Dataset", href: "https://huggingface.co/datasets/itsdhruvsetty/spde-gmrf-lane-perception-vectors" },
       { label: "Model", href: "https://huggingface.co/itsdhruvsetty/spde-gmrf-lane-perception" },

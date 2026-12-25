@@ -37,16 +37,18 @@ for (const url of routes()) {
     `<meta property="og:image" content="${siteUrl}${covers[meta.path] || "/og-card.png"}" />`,
     `<meta property="og:image:width" content="${covers[meta.path] ? 1200 : 1280}" />`,
     `<meta property="og:image:height" content="${covers[meta.path] ? 675 : 640}" />`,
-    `<meta property="og:image:alt" content="${esc(covers[meta.path] ? meta.title : "Dhruv Setty, IT Support & Identity Administration")}" />`,
+    `<meta property="og:image:alt" content="${esc(covers[meta.path] ? meta.title : "Dhruv Setty, Law Student, Regulatory Law and Technology")}" />`,
     meta.path === "/"
       ? `<script type="application/ld+json">${JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Dhruv Setty",
-          jobTitle: "IT Support & Identity Administration",
+          jobTitle: "Law Student, Regulatory Law and Technology",
+          affiliation: { "@type": "CollegeOrUniversity", name: "University of Waikato" },
+          knowsAbout: ["Privacy law", "Data protection", "Technology regulation", "AI governance", "Cybersecurity law", "Digital identity", "Compliance"],
           url: siteUrl,
           image: `${siteUrl}/dhruv.webp`,
-          address: { "@type": "PostalAddress", addressLocality: "Auckland", addressCountry: "NZ" },
+          address: { "@type": "PostalAddress", addressLocality: "Hamilton", addressCountry: "NZ" },
           sameAs: ["https://github.com/dhruv-setty", "https://www.linkedin.com/in/dhruv--setty"],
         })}</script>`
       : "",
@@ -70,7 +72,7 @@ for (const url of routes()) {
 <title>Dhruv Setty: Blog</title>
 <link>${siteUrl}/blog/</link>
 <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />
-<description>Notes on identity, access and assurance.</description>
+<description>Notes on technology, regulation and evidence.</description>
 <language>en-nz</language>
 ${items[0] ? `<lastBuildDate>${rfc(items[0].date)}</lastBuildDate>` : ""}
 ${items
