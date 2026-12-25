@@ -20,9 +20,9 @@ const INDEX: (Hit & { hay: string[] })[] = [
     key: "post-" + p.slug, title: p.title, kind: "Journal", text: p.summary, to: `/blog/${p.slug}/`,
     hay: toks([p.title, p.summary, p.kicker ?? "", strip(p.html)].join(" ")),
   })),
-  ...PROJECTS.map((p) => ({
+  ...PROJECTS.filter((p) => p.group === "regulatory").map((p) => ({
     key: "proj-" + p.slug, title: p.name, kind: "Project", text: p.summary,
-    href: p.private ? undefined : p.href, to: p.private ? "/#work" : undefined,
+    href: p.private ? undefined : p.href, to: p.private ? "/#projects" : undefined,
     hay: toks([p.name, p.tag, p.summary, ...(p.points ?? []), ...(p.stack ?? [])].join(" ")),
   })),
 ];

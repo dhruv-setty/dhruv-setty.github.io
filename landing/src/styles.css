@@ -142,8 +142,10 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--rule); margin-top: 2rem; background: var(--bg); }
 .site-footer__inner { max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 2.5rem; text-align: center; }
-.site-footer__links { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; font-size: 0.95rem; }
-.site-footer__links a { color: var(--ink); }
+.site-footer__links { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.site-footer__icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); opacity: 0.8; }
+.site-footer__icon:hover { opacity: 1; border-color: var(--rule-strong); }
+.site-footer__icon img { display: block; width: 18px; height: 18px; }
 .site-footer__copy { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.25rem; }
 .site-footer__credit { font-size: 0.78rem; margin: 0; }
 .site-footer__credit a { color: var(--muted); }
@@ -304,3 +306,34 @@ a.link-card:hover { border-color: var(--rule-strong); color: var(--ink); }
 .law-work__concepts { margin: 0 0 0.6rem; padding-left: 1.2rem; font-size: 0.95rem; }
 .law-work__concepts li { margin-bottom: 0.2rem; }
 .law-work__why { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink); margin: 0 0 0.6rem; }
+
+/* ---------- Home: short lines and folds (2026-12-25) ---------- */
+.law-hero__intro { max-width: 34rem; margin: 1.5rem auto 0; font-family: var(--serif); font-size: clamp(1.15rem, 2.6vw, 1.3rem); line-height: 1.55; color: var(--ink); }
+.law-prose p { text-align: left; font-size: 1.05rem; }
+.law-list { list-style: none; margin: 0; padding: 0; }
+.law-list li { padding: 0.6rem 0; border-top: 1px solid var(--rule); line-height: 1.5; }
+.law-list li:first-child { border-top: 0; padding-top: 0; }
+.law-list strong { color: var(--ink); font-weight: 600; }
+.law-list__note { color: var(--ink-2); }
+.law-list--links a { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; }
+.law-list--links a:hover { text-decoration: underline; }
+.law-line { margin: 0; }
+.law-line strong { color: var(--ink); font-weight: 600; }
+.law-work__body { text-align: left; }
+
+.law-section--fold { padding: 1.5rem 0; }
+.law-fold__summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; padding: 0.5rem 0; }
+.law-fold__summary::-webkit-details-marker { display: none; }
+.law-fold__title { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 500; }
+.law-fold__summary:hover .law-fold__title { color: var(--accent); }
+.law-fold__icon { position: relative; flex: none; width: 2rem; height: 2rem; border: 1px solid var(--rule-strong); border-radius: 50%; }
+.law-fold__icon::before, .law-fold__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.75rem; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+.law-fold__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.law-fold[open] .law-fold__icon::after { display: none; }
+.law-fold__body { padding: 1.25rem 0 1rem; }
+
+.law-subfold { margin-top: 0.6rem; }
+.law-subfold > summary { cursor: pointer; font-size: 0.92rem; font-weight: 600; color: var(--ink); width: fit-content; }
+.law-subfold > summary:hover { color: var(--accent); }
+.law-subfold__body { margin-top: 0.6rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
+.law-prose p, .law-work__body, .law-list li { hyphens: manual; -webkit-hyphens: manual; }

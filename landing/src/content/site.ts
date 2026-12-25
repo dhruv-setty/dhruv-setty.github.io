@@ -1,17 +1,18 @@
 export const SITE = {
   name: "Dhruv Setty",
-  positioning: "Law Student, Regulatory Law and Technology",
-  affiliation: "University of Waikato, Hamilton, New Zealand",
-  purpose:
-    "I study how the law governs technology. My focus is regulatory law: privacy and data protection, cybersecurity duties, AI accountability and the evidence organisations need to show they complied. Six years in IT support and identity administration taught me how systems really work, and I use that to read them the way a regulator or auditor would.",
+  positioning: "Law Student \u00b7 Regulatory Law and Technology",
+  affiliation: "University of Waikato, Hamilton",
+  intro:
+    "I study how the law governs technology, with a focus on privacy, cybersecurity and AI regulation. I am most interested in how organisations show they have followed the rules.",
   url: "https://dhruv-setty.github.io",
   description:
-    "Dhruv Setty is a law student at the University of Waikato in Hamilton, New Zealand, focused on regulatory law and technology: privacy, cybersecurity, AI governance and compliance evidence.",
+    "Dhruv Setty is a law student at the University of Waikato in Hamilton, New Zealand. He studies how the law governs technology, with a focus on privacy, cybersecurity and AI regulation.",
+  linkedin: "https://www.linkedin.com/in/dhruv--setty",
   contact: [
     { label: "GitHub", text: "GitHub", href: "https://github.com/dhruv-setty", icon: "/icons/github.svg" },
     { label: "LinkedIn", text: "LinkedIn", href: "https://www.linkedin.com/in/dhruv--setty", icon: "/icons/linkedin.svg" },
     { label: "Substack", text: "Substack", href: "https://substack.com/@dhruvsetty", icon: "/icons/substack.svg" },
-    { label: "Buy me a coffee", text: "Buy me a coffee", href: "https://buymeacoffee.com/dhruvsetty", icon: "" },
+    { label: "Buy me a coffee", text: "Buy me a coffee", href: "https://buymeacoffee.com/dhruvsetty", icon: "/icons/buymeacoffee.svg" },
   ],
   location: "",
   // Cloudflare Worker that relays the contact form to Resend. Empty disables sending.
@@ -25,98 +26,25 @@ export const SITE = {
   // Cloudflare Worker that relays avatar questions. Not used on the site.
   avatarEndpoint: "https://dhruv-avatar.itsdhruvsetty.workers.dev/",
   coffee: "https://buymeacoffee.com/dhruvsetty",
-  // Existing MkDocs pages, served from the same site. Plain links, not router links.
-  docs: [
-    { text: "Overview", href: "/overview/" },
-    { text: "Architecture & Auth", href: "/architecture/" },
-    { text: "CLI & Schema Reference", href: "/reference/" },
-    { text: "Deployment & Hardening", href: "/deployment/" },
-  ],
 } as const;
 
-// About, as short paragraphs (split on blank lines).
-export const ABOUT = `I am a law student at the University of Waikato, Te Piringa Faculty of Law, in Hamilton. My Diploma in Law runs from 2027 to 2028.
-
-Before law, I spent about six years in IT support and service desk work. I worked on temporary contracts through Randstad for enterprise and government clients. I also built identity and access management labs in Microsoft Entra ID and Active Directory, covering access reviews, separation of duties and audit evidence.
-
-I now work in customer service at NZ Post, where identity checks and escalation procedures are part of every shift.
-
-That work kept raising legal questions. Who may see this record? What does the Privacy Act require when access goes wrong? What proof shows an organisation followed the rules? I came to law to study those questions properly.`;
+// About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
+export const ABOUT = `I study law at the University of Waikato in Hamilton. Before law, I spent about six years in IT support, where questions about privacy and who may see what came up every day, and those questions led me here. I want to help organisations use technology in ways that are lawful, fair and safe.`;
 
 export const AREAS = [
-  {
-    title: "Privacy and data protection",
-    body: "The Privacy Act 2020 and its Information Privacy Principles, the GDPR, and how organisations collect, use, share and protect personal information.",
-  },
-  {
-    title: "Technology regulation and AI governance",
-    body: "How law and regulators respond to automated decisions, algorithmic accountability and new digital services.",
-  },
-  {
-    title: "Cybersecurity and digital identity law",
-    body: "Security safeguards, access control duties, digital identity and the consumer protections that apply when systems fail.",
-  },
-  {
-    title: "Compliance and audit evidence",
-    body: "How organisations prove they followed the rules: records, access reviews, separation of duties and evidence an auditor can test.",
-  },
+  { title: "Privacy and data protection", body: "The Privacy Act 2020 and the GDPR." },
+  { title: "Technology regulation and AI governance", body: "How the law responds to automated decisions." },
+  { title: "Cybersecurity and digital identity law", body: "Security duties and what happens when systems fail." },
+  { title: "Compliance and audit evidence", body: "How organisations prove they followed the rules." },
 ] as const;
 
 export const EDUCATION = [
-  {
-    place: "University of Waikato",
-    detail: "Diploma in Law, Te Piringa Faculty of Law. First year starts March 2027.",
-    when: "2027 to 2028",
-    where: "Hamilton",
-  },
+  { place: "University of Waikato", detail: "Diploma in Law, Te Piringa Faculty of Law" },
 ] as const;
 
 export const EXPERIENCE = [
-  {
-    role: "Customer Service",
-    org: "NZ Post",
-    when: "Current",
-    body: "Identity checks, escalation procedures and careful handling of customer records.",
-  },
-  {
-    role: "IT Support and Service Desk",
-    org: "Randstad, temporary contracts",
-    when: "2019 to 2025",
-    body: "Enterprise and government clients. Work followed set procedures, kept accurate records and handled confidential information.",
-  },
-  {
-    role: "Identity and Access Management Labs",
-    org: "Independent study",
-    when: "",
-    body: "Microsoft Entra ID and Active Directory labs on access reviews, separation of duties and audit evidence.",
-  },
-  {
-    role: "Hospitality",
-    org: "Various venues",
-    when: "",
-    body: "Client care, teamwork and steady service under pressure.",
-  },
-] as const;
-
-export const FOCUS = [
-  {
-    title: "Identity governance",
-    lead: "Access that follows the role, not the history.",
-    body: "Joiner, mover and leaver workflows, periodic access certification and role-based access design, so entitlements are granted, adjusted and revoked as people change roles instead of accumulating over time.",
-    refs: ["ISO 27001 A.5.16", "A.5.18"],
-  },
-  {
-    title: "Access control assurance",
-    lead: "Evidence first, conclusions second.",
-    body: "Controls are tested against system evidence rather than assumption. Each finding is traced to its source, mapped to the requirement it tests and documented so an auditor can sample it and reach the same result.",
-    refs: ["ISO 27001 A.5.15", "A.5.35"],
-  },
-  {
-    title: "Hybrid identity",
-    lead: "One directory model across cloud and on-premises.",
-    body: "Entra ID and on-premises Active Directory governed as one hybrid directory, with every account and privileged role mapped in a controls crosswalk and every exception tracked in the risk register.",
-    refs: ["ISO 27001 A.5.16", "A.8.2"],
-  },
+  { role: "Customer Service", org: "NZ Post", body: "Helping customers every day, including identity checks." },
+  { role: "IT Support and Service Desk", org: "Enterprise and government clients", body: "Helping staff with access and systems while keeping information confidential." },
 ] as const;
 
 export type Project = {
@@ -135,6 +63,8 @@ export type Project = {
   group: "regulatory" | "technical";
   // Home card copy: hands-on self-study framing.
   label: "Self-directed study" | "Home lab";
+  // One plain sentence for the Projects fold on Home.
+  short?: string;
   built: string;
   architecture?: readonly string[];
   concepts: readonly string[];
@@ -153,6 +83,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "entra-sssd",
     group: "regulatory",
     label: "Self-directed study",
+    short: "I built a tool so Linux computers sign people in through Microsoft Entra ID, with the same MFA and access rules as everything else.",
     built: "I wrote a C# command line tool that lets Debian Linux hosts sign users in with Microsoft Entra ID through SSSD. It registers an app through Microsoft Graph, writes the SSSD settings and checks the host before SSSD starts. Users sign in with the OAuth 2.0 device code flow, so MFA and Conditional Access apply to every Linux sign-in.",
     architecture: ["Microsoft Entra ID", "OAuth 2.0 device authorization grant", "Conditional Access and MFA", "Microsoft Graph app permissions"],
     concepts: ["One identity provider and one access policy, applied to Linux sign-ins too.", "Least privilege for app permissions, with admin consent recorded.", "Protecting secrets on the host with strict file permissions."],
@@ -174,6 +105,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "bau-lab",
     group: "regulatory",
     label: "Home lab",
+    short: "I practised everyday support tasks, like setting up and removing staff access, in a test environment.",
     built: "I set up a Samba Active Directory test domain and worked through everyday support tasks by hand. I created organisational units and role-based security groups, onboarded and moved users, and offboarded a leaver. I wrote Intune compliance policies for BitLocker, Secure Boot, TPM and Defender, and wrote up each fix as a runbook. Lab only, not a production environment.",
     architecture: ["Active Directory (Samba test domain)", "Role-based access control with security groups", "Group Policy", "Microsoft Intune compliance policies"],
     concepts: ["Joiner, mover and leaver lifecycle: remove old access before adding new access.", "Role-based access: grant access through groups, not one person at a time.", "Audit logging: check account state and the change log after every action."],
@@ -189,6 +121,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "iiq-legacy-fs",
     group: "regulatory",
     label: "Self-directed study",
+    short: "I built a tool that compares the access people should have to shared folders with the access they really have.",
     built: "I built a Java change planner and SailPoint IdentityIQ configuration to govern access on old Linux file shares. It reads POSIX permissions, ACLs and NFS exports and works out who can really reach each folder. It plans changes with removals first. Each account and folder is then marked as a match, excess, missing or divergent.",
     architecture: ["SailPoint IdentityIQ", "Access request and approval", "Access certification", "POSIX ACLs and NFSv3 exports"],
     concepts: ["Access reviews: compare the access people should have with the access they really have.", "Least privilege: find excess access and remove it.", "Revoke before grant, so a change never leaves extra access open."],

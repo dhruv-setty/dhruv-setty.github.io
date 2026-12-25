@@ -1,6 +1,6 @@
 import { SITE } from "../content/site";
 
-// Plain text links only: GitHub, LinkedIn, Substack and Buy me a coffee.
+// Small monochrome icons: GitHub, LinkedIn, Substack and Buy me a coffee (footer only).
 export default function Footer({ icons = true }: { icons?: boolean }) {
   return (
     <footer className="site-footer">
@@ -8,7 +8,12 @@ export default function Footer({ icons = true }: { icons?: boolean }) {
         {icons ? (
           <ul className="site-footer__links">
             {SITE.contact.map((c) => (
-              <li key={c.label}><a href={c.href} target="_blank" rel="noopener">{c.text}<span className="visually-hidden"> (opens in a new tab)</span></a></li>
+              <li key={c.label}>
+                <a className="site-footer__icon" href={c.href} target="_blank" rel="noopener" title={c.text}>
+                  {c.icon ? <img src={c.icon} alt="" width={18} height={18} /> : null}
+                  <span className="visually-hidden">{c.text} (opens in a new tab)</span>
+                </a>
+              </li>
             ))}
           </ul>
         ) : null}
