@@ -3,7 +3,7 @@ export const SITE = {
   positioning: "Law Student \u00b7 Privacy, Cyber Security and Technology Regulation",
   affiliation: "University of Waikato, Hamilton",
   intro:
-    "Law student at Te Piringa Faculty of Law, University of Waikato. My interest is in how New Zealand and Australian law responds to technology: privacy, cyber security, and the obligations organisations owe when their systems are misused.",
+    "Law student at Te Piringa Faculty of Law, University of Waikato. My interest is in how the law responds to technology: privacy, cyber security, and the obligations organisations owe when their systems are misused.",
   url: "https://dhruv-setty.github.io",
   description:
     "Dhruv Setty is a law student at Te Piringa Faculty of Law, University of Waikato, New Zealand, with an interest in privacy, cyber security and technology regulation in New Zealand and Australia.",
@@ -31,17 +31,18 @@ export const SITE = {
 // About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
 export const ABOUT = `I came to law after six years in IT support and service desk work across New Zealand and Australia. Much of that work turned on who could access what, and on whose authority. Those are legal questions as much as technical ones.
 
-I am now studying for a Diploma in Law. I am particularly interested in the Privacy Act 2020, breach notification, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
+I am now studying for a Diploma in Law, on the pathway to the Bachelor of Laws (LLB). I am particularly interested in data protection, breach response, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
 
 export const AREAS = [
-  { title: "Privacy and data protection", body: "The Privacy Act 2020, the Information Privacy Principles and Australia's Notifiable Data Breaches scheme." },
-  { title: "Cyber security regulation", body: "Security safeguards, incident reporting and Australia's Cyber Security Act 2024." },
-  { title: "AI and emerging technology", body: "Responsibility for AI-enabled scams, deepfake impersonation and automated decisions." },
-  { title: "Compliance and governance", body: "Access controls, audit records and demonstrating compliance to a regulator." },
+  { title: "Privacy and data protection", body: "Data breach response, privacy impact assessments and cross-border data transfers." },
+  { title: "Technology, media and telecommunications", body: "Technology contracts, SaaS and outsourcing agreements, and licensing." },
+  { title: "Cyber security and incident response", body: "Regulatory notification, incident management and third-party risk." },
+  { title: "AI governance and emerging technology", body: "AI risk assessment, accountability frameworks and regulatory developments." },
+  { title: "Regulatory compliance and investigations", body: "Compliance programmes, regulator engagement and enforcement." },
 ] as const;
 
 export const EDUCATION = [
-  { place: "University of Waikato", detail: "Diploma in Law, Te Piringa Faculty of Law" },
+  { place: "University of Waikato", detail: "Diploma in Law, Te Piringa Faculty of Law. Pathway to the Bachelor of Laws (LLB)" },
 ] as const;
 
 export const EXPERIENCE = [
