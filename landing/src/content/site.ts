@@ -133,10 +133,12 @@ export type Project = {
   private?: boolean;
   // "regulatory" shows under Selected work on Home; "technical" in the smaller Technical work list.
   group: "regulatory" | "technical";
-  // Regulatory angle shown on Home (one or two lines). Falls back to summary.
-  angle?: string;
-  // Short area label shown above the title on Home.
-  area?: string;
+  // Home card copy: hands-on self-study framing.
+  label: "Self-directed study" | "Home lab";
+  built: string;
+  architecture?: readonly string[];
+  concepts: readonly string[];
+  why?: string;
   // Optional write-up on the Journal.
   writeup?: string;
   extra?: { label: string; href: string }[];
@@ -150,8 +152,11 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "entra-sssd",
     group: "regulatory",
-    area: "Access control",
-    angle: "Puts Linux sign-ins under the same multi-factor and Conditional Access rules as the rest of an organisation. One access policy, applied everywhere, is easier to prove to an auditor.",
+    label: "Self-directed study",
+    built: "I wrote a C# command line tool that lets Debian Linux hosts sign users in with Microsoft Entra ID through SSSD. It registers an app through Microsoft Graph, writes the SSSD settings and checks the host before SSSD starts. Users sign in with the OAuth 2.0 device code flow, so MFA and Conditional Access apply to every Linux sign-in.",
+    architecture: ["Microsoft Entra ID", "OAuth 2.0 device authorization grant", "Conditional Access and MFA", "Microsoft Graph app permissions"],
+    concepts: ["One identity provider and one access policy, applied to Linux sign-ins too.", "Least privilege for app permissions, with admin consent recorded.", "Protecting secrets on the host with strict file permissions."],
+    why: "One enforced sign-in policy is easier to show to an auditor than many local accounts.",
     name: "Entra ID sign in for Debian with SSSD",
     tag: "IAM",
     summary:
@@ -168,8 +173,11 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "bau-lab",
     group: "regulatory",
-    area: "Records and procedure",
-    angle: "Joiner, mover and leaver tasks practised on a test domain. Each change closes with a checked log entry, the kind of record a privacy or security review relies on.",
+    label: "Home lab",
+    built: "I set up a Samba Active Directory test domain and worked through everyday support tasks by hand. I created organisational units and role-based security groups, onboarded and moved users, and offboarded a leaver. I wrote Intune compliance policies for BitLocker, Secure Boot, TPM and Defender, and wrote up each fix as a runbook. Lab only, not a production environment.",
+    architecture: ["Active Directory (Samba test domain)", "Role-based access control with security groups", "Group Policy", "Microsoft Intune compliance policies"],
+    concepts: ["Joiner, mover and leaver lifecycle: remove old access before adding new access.", "Role-based access: grant access through groups, not one person at a time.", "Audit logging: check account state and the change log after every action."],
+    why: "Clean access records and device controls are what privacy and security reviews look for.",
     name: "IT support home lab",
     tag: "Homelab",
     summary:
@@ -180,8 +188,11 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "iiq-legacy-fs",
     group: "regulatory",
-    area: "Access review",
-    angle: "Brings old file shares under request, approval and periodic review. Every account and folder is marked as a match, excess, missing or divergent: what an auditor needs to see.",
+    label: "Self-directed study",
+    built: "I built a Java change planner and SailPoint IdentityIQ configuration to govern access on old Linux file shares. It reads POSIX permissions, ACLs and NFS exports and works out who can really reach each folder. It plans changes with removals first. Each account and folder is then marked as a match, excess, missing or divergent.",
+    architecture: ["SailPoint IdentityIQ", "Access request and approval", "Access certification", "POSIX ACLs and NFSv3 exports"],
+    concepts: ["Access reviews: compare the access people should have with the access they really have.", "Least privilege: find excess access and remove it.", "Revoke before grant, so a change never leaves extra access open."],
+    why: "This is the record regulators and auditors ask for: who had access, who approved it, and what was removed.",
     writeup: "/blog/from-intent-to-evidence/",
     name: "Identity governance for legacy Linux file shares",
     tag: "IGA",
@@ -199,7 +210,9 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "pcie-dma-tlb",
     group: "technical",
-    angle: "Hardware design for a PCIe device, a DMA engine and a TLB, with a formal model of safe memory unmapping.",
+    label: "Self-directed study",
+    built: "I designed hardware for a PCIe device front end, a DMA engine and a TLB. I tested them in simulation and synthesised them for a Lattice ECP5 FPGA.",
+    concepts: ["DMA memory isolation", "TLB shootdown", "Formal checking with TLA+"],
     name: "PCIe, DMA and TLB hardware with formal checks",
     tag: "Hardware",
     summary:
@@ -216,7 +229,9 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "stage2-tlb",
     group: "technical",
-    angle: "Address translation for an ARM hypervisor, specified in Sail and TLA+ and built in SystemVerilog.",
+    label: "Self-directed study",
+    built: "I specified and built Stage 2 address translation for an ARM hypervisor in Sail, TLA+ and SystemVerilog.",
+    concepts: ["Memory isolation between virtual machines", "Safe unmap order", "Preventing use-after-free"],
     name: "Stage 2 translation and TLB maintenance",
     tag: "Formal",
     summary:
@@ -233,7 +248,10 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "spde-gmrf",
     group: "technical",
-    angle: "A small classifier on a microcontroller that reads driver state from lane position. Simulated data.",
+    label: "Self-directed study",
+    built: "I built a small classifier that reads driver state from lane position on a microcontroller. All data is simulated.",
+    concepts: ["On-device processing", "Int8 quantisation", "Sparse model fitting on a host"],
+    why: "Processing on the device can limit what driving data leaves the car.",
     writeup: "/blog/lifting-spde-gmrf-gpu-edge/",
     name: "Driver-state detection from lane keeping on a microcontroller",
     tag: "Embedded",

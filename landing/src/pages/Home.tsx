@@ -24,6 +24,9 @@ const TECH_POSTS: { slug: string; note: string }[] = [
   { slug: "hidden-states-behavioural-time-series", note: "Modelling driver behaviour with regimes, drift and a forward filter. Simulated data." },
 ];
 
+const andList = (xs: readonly string[]) =>
+  xs.length > 1 ? `${xs.slice(0, -1).join(", ").toLowerCase()} and ${xs[xs.length - 1]!.toLowerCase()}` : (xs[0] ?? "").toLowerCase();
+
 function RepoLink({ p }: { p: Project }) {
   return (
     <a className="law-work__repo" href={p.href} target="_blank" rel="noopener">
@@ -115,11 +118,19 @@ export default function Home() {
           <ul className="law-work">
             {selected.map((p) => (
               <li key={p.slug} className="law-work__item">
-                {p.area ? <p className="law-work__area">{p.area}</p> : null}
+                <p className="law-work__area">{p.label}</p>
                 <h3 className="law-work__title">
                   <a href={p.href} target="_blank" rel="noopener">{p.name}<span className="visually-hidden"> (opens in a new tab)</span></a>
                 </h3>
-                <p className="law-work__body">{p.angle ?? p.summary}</p>
+                <p className="law-work__body">{p.built}</p>
+                {p.architecture?.length ? (
+                  <p className="law-work__arch"><span className="law-work__label">Security architecture used:</span> {p.architecture.join(", ")}.</p>
+                ) : null}
+                <p className="law-work__label">Key concepts</p>
+                <ul className="law-work__concepts">
+                  {p.concepts.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+                {p.why ? <p className="law-work__why">{p.why}</p> : null}
                 <p className="law-work__links">
                   <RepoLink p={p} />
                   {p.writeup ? <Link className="law-work__repo" to={p.writeup}>Read the write-up</Link> : null}
@@ -149,7 +160,7 @@ export default function Home() {
             {technical.map((p) => (
               <li key={p.slug}>
                 <a href={p.href} target="_blank" rel="noopener">{p.name}<span className="visually-hidden"> (opens in a new tab)</span></a>
-                <span className="law-tech__note">{p.angle ?? p.summary}</span>
+                <span className="law-tech__note">{p.label}. {p.built} Key concepts: {andList(p.concepts)}.{p.why ? ` ${p.why}` : ""}</span>
                 {p.writeup ? <Link className="law-tech__extra" to={p.writeup}>Write-up</Link> : null}
               </li>
             ))}
