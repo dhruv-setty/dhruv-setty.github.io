@@ -31,7 +31,7 @@ export const SITE = {
 // About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
 export const ABOUT = `I came to law after six years in IT support and service desk work across New Zealand and Australia. Much of that work turned on who could access what, and on whose authority. Those are legal questions as much as technical ones.
 
-I am now studying for a Diploma in Law, on the pathway to the Bachelor of Laws (LLB). I am particularly interested in data protection, breach response, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
+I am now studying towards a Bachelor of Laws (LLB), beginning with the Diploma in Law. I am particularly interested in data protection, breach response, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
 
 export const AREAS = [
   { title: "Governance, risk and compliance (GRC)", body: "Compliance frameworks, risk registers, controls assurance and board reporting." },
@@ -43,7 +43,7 @@ export const AREAS = [
 ] as const;
 
 export const EDUCATION = [
-  { place: "University of Waikato", detail: "Diploma in Law, Te Piringa Faculty of Law. Pathway to the Bachelor of Laws (LLB)" },
+  { place: "University of Waikato", detail: "Bachelor of Laws (LLB), Te Piringa Faculty of Law (via the Diploma in Law)" },
 ] as const;
 
 export const EXPERIENCE = [
