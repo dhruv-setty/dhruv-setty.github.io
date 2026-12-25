@@ -37,13 +37,13 @@ for (const url of routes()) {
     `<meta property="og:image" content="${siteUrl}${covers[meta.path] || "/og-card.png"}" />`,
     `<meta property="og:image:width" content="${covers[meta.path] ? 1200 : 1280}" />`,
     `<meta property="og:image:height" content="${covers[meta.path] ? 675 : 640}" />`,
-    `<meta property="og:image:alt" content="${esc(covers[meta.path] ? meta.title : "Dhruv Setty, Law Student, Regulatory Law and Technology")}" />`,
+    `<meta property="og:image:alt" content="${esc(covers[meta.path] ? meta.title : "Dhruv Setty, Law Student, Privacy, Cyber Security and Technology Regulation")}" />`,
     meta.path === "/"
       ? `<script type="application/ld+json">${JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Dhruv Setty",
-          jobTitle: "Law Student, Regulatory Law and Technology",
+          jobTitle: "Law Student, Privacy, Cyber Security and Technology Regulation",
           affiliation: { "@type": "CollegeOrUniversity", name: "University of Waikato" },
           knowsAbout: ["Privacy law", "Data protection", "Technology regulation", "AI governance", "Cybersecurity law", "Digital identity", "Compliance"],
           url: siteUrl,

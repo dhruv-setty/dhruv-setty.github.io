@@ -134,7 +134,7 @@ export default function Home() {
 
         <section id="contact" className="law-section" aria-labelledby="contact-h">
           <h2 id="contact-h" className="law-section__title">Contact</h2>
-          <p className="law-contact__line">For study, internship or research enquiries, please get in touch below.</p>
+          <p className="law-contact__line">For internship, clerkship or research enquiries, please use the form below.</p>
           <ContactForm />
         </section>
       </main>

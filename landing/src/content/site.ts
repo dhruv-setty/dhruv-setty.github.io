@@ -1,12 +1,12 @@
 export const SITE = {
   name: "Dhruv Setty",
-  positioning: "Law Student \u00b7 Regulatory Law and Technology",
+  positioning: "Law Student \u00b7 Privacy, Cyber Security and Technology Regulation",
   affiliation: "University of Waikato, Hamilton",
   intro:
-    "I study how the law governs technology, with a focus on privacy, data protection and cyber security. I am particularly interested in how organisations demonstrate compliance, and in where the law has yet to catch up with AI.",
+    "Law student at Te Piringa Faculty of Law, University of Waikato. My interest is in how New Zealand and Australian law responds to technology: privacy, cyber security, and the obligations organisations owe when their systems are misused.",
   url: "https://dhruv-setty.github.io",
   description:
-    "Dhruv Setty is a law student at Te Piringa Faculty of Law, University of Waikato, New Zealand, focused on privacy, data protection, cyber security and AI regulation.",
+    "Dhruv Setty is a law student at Te Piringa Faculty of Law, University of Waikato, New Zealand, with an interest in privacy, cyber security and technology regulation in New Zealand and Australia.",
   linkedin: "https://www.linkedin.com/in/dhruv--setty",
   contact: [
     { label: "GitHub", text: "GitHub", href: "https://github.com/dhruv-setty", icon: "/icons/github.svg" },
@@ -29,13 +29,15 @@ export const SITE = {
 } as const;
 
 // About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
-export const ABOUT = `I am studying for a Diploma in Law at Te Piringa Faculty of Law, University of Waikato. Before law, I spent about six years in IT support and service desk roles, where decisions about access and personal information were part of daily work. That experience showed me how privacy law operates in practice, and it is why I chose to study law.`;
+export const ABOUT = `I came to law after six years in IT support and service desk work across New Zealand and Australia. Much of that work turned on who could access what, and on whose authority. Those are legal questions as much as technical ones.
+
+I am now studying for a Diploma in Law. I am particularly interested in the Privacy Act 2020, breach notification, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
 
 export const AREAS = [
-  { title: "Privacy and data protection", body: "The Privacy Act 2020, the Information Privacy Principles and the GDPR." },
-  { title: "Technology regulation and AI governance", body: "Automated decision-making, synthetic media and the EU AI Act." },
-  { title: "Cyber security and digital identity law", body: "Security duties, breach notification and accountability when systems fail." },
-  { title: "Compliance and audit evidence", body: "How organisations demonstrate that they meet their legal obligations." },
+  { title: "Privacy and data protection", body: "The Privacy Act 2020, the Information Privacy Principles and Australia's Notifiable Data Breaches scheme." },
+  { title: "Cyber security regulation", body: "Security safeguards, incident reporting and Australia's Cyber Security Act 2024." },
+  { title: "AI and emerging technology", body: "Responsibility for AI-enabled scams, deepfake impersonation and automated decisions." },
+  { title: "Compliance and governance", body: "Access controls, audit records and demonstrating compliance to a regulator." },
 ] as const;
 
 export const EDUCATION = [
@@ -43,8 +45,8 @@ export const EDUCATION = [
 ] as const;
 
 export const EXPERIENCE = [
-  { role: "Customer Service", org: "NZ Post", body: "Serving customers daily, including identity checks and the careful handling of personal information." },
-  { role: "IT Support and Service Desk", org: "Enterprise and government clients", body: "Resolved access and system requests for staff while protecting confidential information." },
+  { role: "Customer Services", org: "NZ Post", body: "Identity verification and the handling of personal information under prescribed procedures." },
+  { role: "IT Support and Service Desk", org: "Contract roles, New Zealand and Australia", body: "Access administration and account security for clients including Woolworths, Australia Post and Australian Government agencies." },
 ] as const;
 
 export type Project = {
@@ -83,7 +85,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "entra-sssd",
     group: "regulatory",
     label: "Self-directed study",
-    short: "Applies a single sign-in policy, including multi-factor authentication, to Linux computers through Microsoft Entra ID.",
+    short: "Single sign-on and multi-factor authentication for Linux machines, enforced through one central access policy.",
     built: "I wrote a C# command line tool that lets Debian Linux computers sign users in through Microsoft Entra ID using SSSD. It registers the application through Microsoft Graph, writes the SSSD configuration and checks the host before the service starts. Users sign in with the OAuth 2.0 device code flow, so multi-factor authentication and Conditional Access apply to every Linux sign-in.",
     architecture: ["Microsoft Entra ID", "OAuth 2.0 device authorization grant", "Conditional Access and MFA", "Microsoft Graph app permissions"],
     concepts: ["One identity provider and one access policy across every system.", "Least privilege for application permissions, with administrator consent recorded.", "Secrets protected on the host by strict file permissions."],
@@ -105,7 +107,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "bau-lab",
     group: "regulatory",
     label: "Home lab",
-    short: "A test environment for routine access tasks, such as granting and removing staff access, with every step documented.",
+    short: "A test domain for staff onboarding and offboarding, with every change logged and documented.",
     built: "I built a Samba Active Directory test domain and worked through routine support tasks by hand. I created organisational units and role-based security groups, onboarded and moved users, and offboarded a departing staff member. I wrote Intune compliance policies for BitLocker, Secure Boot, TPM and Defender, and documented each fix as a runbook. This is a lab environment, not a production system.",
     architecture: ["Active Directory (Samba test domain)", "Role-based access control with security groups", "Group Policy", "Microsoft Intune compliance policies"],
     concepts: ["Joiner, mover and leaver process: remove old access before adding new access.", "Role-based access: grant access through groups, not individually.", "Audit trail: confirm account state and review the change log after every action."],
@@ -121,7 +123,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "iiq-legacy-fs",
     group: "regulatory",
     label: "Self-directed study",
-    short: "Compares the access people should have to shared folders with the access they actually have, and records what was approved and removed.",
+    short: "Access review tooling for legacy file shares that compares approved access with actual access and records each removal.",
     built: "I built a Java change planner and SailPoint IdentityIQ configuration to govern access on legacy Linux file shares. It reads file permissions, access control lists and network share settings to determine who can actually reach each folder. Changes are planned with removals first. Each account and folder is then classified as a match, excess, missing or divergent.",
     architecture: ["SailPoint IdentityIQ", "Access request and approval", "Access certification", "POSIX ACLs and NFSv3 exports"],
     concepts: ["Access reviews: comparing approved access with actual access.", "Least privilege: identifying and removing excess access.", "Revoke before grant: no change leaves extra access open."],
