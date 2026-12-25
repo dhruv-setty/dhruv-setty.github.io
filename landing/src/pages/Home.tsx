@@ -9,8 +9,12 @@ import { findPost } from "../content/posts";
 // Experience and Projects are folded; non-law work stays in its repos and posts but is not linked here.
 const SELECTED = ["iiq-legacy-fs", "entra-sssd", "bau-lab"];
 
-// Journal posts on Home: only those about regulation.
-const WRITING = ["from-intent-to-evidence", "zero-trust-in-silicon-cobalt-200-neoverse-gdpr"];
+// Writing on Home (Dhruv, 2026-12-25): only pieces on data privacy, zero trust and the law, GDPR,
+// or regulatory gaps from AI-enabled cyber attacks. Journal posts by slug, or an external link.
+const WRITING: readonly ({ slug: string } | { title: string; href: string })[] = [
+  { slug: "zero-trust-in-silicon-cobalt-200-neoverse-gdpr" },
+  { title: "Azure Boost and the Zero-Trust I/O Path Under GDPR", href: "https://dhruvsetty.substack.com/p/azure-boost-and-the-zero-trust-io" },
+];
 
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
@@ -30,7 +34,11 @@ function Fold({ id, title, children }: { id: string; title: string; children: Re
 
 export default function Home() {
   const selected = SELECTED.map((s) => PROJECTS.find((p) => p.slug === s)).filter((p): p is Project => !!p);
-  const writing = WRITING.map((slug) => ({ slug, post: findPost(slug) })).filter((w) => w.post);
+  const writing = WRITING.flatMap((w) => {
+    if ("href" in w) return [{ key: w.href, title: w.title, href: w.href, internal: false }];
+    const post = findPost(w.slug);
+    return post ? [{ key: w.slug, title: post.title, href: `/blog/${w.slug}/`, internal: true }] : [];
+  });
   return (
     <>
       <main id="main" className="law">
@@ -96,7 +104,7 @@ export default function Home() {
                   <div className="law-subfold__body">
                     <p className="law-work__body">{p.built}</p>
                     {p.architecture?.length ? (
-                      <p className="law-work__arch"><span className="law-work__label">Security architecture used:</span> {p.architecture.join(", ")}.</p>
+                      <p className="law-work__arch"><span className="law-work__label">Systems used:</span> {p.architecture.join(", ")}.</p>
                     ) : null}
                     <p className="law-work__label">Key concepts</p>
                     <ul className="law-work__concepts">
@@ -115,8 +123,10 @@ export default function Home() {
           <section id="writing" className="law-section" aria-labelledby="writing-h">
             <h2 id="writing-h" className="law-section__title">Writing</h2>
             <ul className="law-list law-list--links">
-              {writing.map(({ slug, post }) => (
-                <li key={slug}><Link to={`/blog/${slug}/`}>{post!.title}</Link></li>
+              {writing.map((w) => (
+                <li key={w.key}>
+                  {w.internal ? <Link to={w.href}>{w.title}</Link> : <a href={w.href} target="_blank" rel="noopener">{w.title}{NEW_TAB}</a>}
+                </li>
               ))}
             </ul>
           </section>
@@ -124,7 +134,7 @@ export default function Home() {
 
         <section id="contact" className="law-section" aria-labelledby="contact-h">
           <h2 id="contact-h" className="law-section__title">Contact</h2>
-          <p className="law-contact__line">For study, internship or research conversations, send me a message here.</p>
+          <p className="law-contact__line">For study, internship or research enquiries, please get in touch below.</p>
           <ContactForm />
         </section>
       </main>

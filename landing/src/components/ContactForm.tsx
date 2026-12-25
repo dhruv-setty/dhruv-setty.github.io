@@ -28,9 +28,9 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={onSubmit}>
-      <label htmlFor="cf-name">Your name</label>
+      <label htmlFor="cf-name">Name</label>
       <input id="cf-name" name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required />
-      <label htmlFor="cf-email">Your email <span className="muted">(so I can reply)</span></label>
+      <label htmlFor="cf-email">Email</label>
       <input id="cf-email" name="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
       <label htmlFor="cf-message">Message</label>
       <textarea id="cf-message" name="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} required />
@@ -39,10 +39,10 @@ export default function ContactForm() {
         <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
       <div className="contact-form__actions">
-        <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Say hello"}</button>
+        <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</button>
       </div>
       <p className="contact-form__status" role="status" aria-live="polite">
-        {status === "sent" ? "Thanks, your message is on its way." : status === "error" ? "Sorry, that didn't send. Please try again, or reach me on LinkedIn." : ""}
+        {status === "sent" ? "Thank you. Your message has been sent." : status === "error" ? "Your message could not be sent. Please try again or contact me on LinkedIn." : ""}
       </p>
     </form>
   );
