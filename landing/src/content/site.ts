@@ -34,11 +34,12 @@ export const ABOUT = `I came to law after six years in IT support and service de
 I am now studying for a Diploma in Law, on the pathway to the Bachelor of Laws (LLB). I am particularly interested in data protection, breach response, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
 
 export const AREAS = [
+  { title: "Governance, risk and compliance (GRC)", body: "Compliance frameworks, risk registers, controls assurance and board reporting." },
+  { title: "Security assurance for government and defence", body: "IRAP assessments, DISP obligations and alignment with the ISM and Essential Eight." },
   { title: "Privacy and data protection", body: "Data breach response, privacy impact assessments and cross-border data transfers." },
-  { title: "Technology, media and telecommunications", body: "Technology contracts, SaaS and outsourcing agreements, and licensing." },
   { title: "Cyber security and incident response", body: "Regulatory notification, incident management and third-party risk." },
-  { title: "AI governance and emerging technology", body: "AI risk assessment, accountability frameworks and regulatory developments." },
-  { title: "Regulatory compliance and investigations", body: "Compliance programmes, regulator engagement and enforcement." },
+  { title: "AI governance and emerging technology", body: "AI risk assessment, accountability frameworks and ISO/IEC 42001." },
+  { title: "Technology contracts", body: "SaaS, outsourcing and data processing agreements." },
 ] as const;
 
 export const EDUCATION = [
