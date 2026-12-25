@@ -12,8 +12,7 @@ const SELECTED = ["iiq-legacy-fs", "entra-sssd", "bau-lab"];
 // Writing on Home (Dhruv, 2026-12-25): only pieces on data privacy, zero trust and the law, GDPR,
 // or regulatory gaps from AI-enabled cyber attacks. Journal posts by slug, or an external link.
 const WRITING: readonly ({ slug: string } | { title: string; href: string })[] = [
-  { slug: "zero-trust-in-silicon-cobalt-200-neoverse-gdpr" },
-  { title: "Azure Boost and the Zero-Trust I/O Path Under GDPR", href: "https://dhruvsetty.substack.com/p/azure-boost-and-the-zero-trust-io" },
+  { slug: "woolworths-group-ai-attacks-australia" },
 ];
 
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
