@@ -43,8 +43,7 @@ export const AREAS = [
 ] as const;
 
 export const EDUCATION = [
-  { place: "University of Waikato", detail: "Bachelor of Laws (LLB), Te Piringa Faculty of Law" },
-  { place: "University of Waikato", detail: "Diploma in Law (DipLaw), Te Piringa Faculty of Law" },
+  { place: "University of Waikato", faculty: "Te Piringa Faculty of Law", awards: ["Bachelor of Laws (LLB)", "Diploma in Law (DipLaw)"] },
 ] as const;
 
 export const EXPERIENCE = [

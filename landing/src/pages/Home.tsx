@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
@@ -28,6 +28,36 @@ function Fold({ id, title, children }: { id: string; title: string; children: Re
         <div className="law-fold__body">{children}</div>
       </details>
     </section>
+  );
+}
+
+function ProjectItem({ p }: { p: Project }) {
+  const [open, setOpen] = useState(false);
+  const bodyId = `more-${p.slug}`;
+  return (
+    <li className="law-work__item">
+      <p className="law-work__area">{p.label}</p>
+      <h3 className="law-work__title">{p.name}</h3>
+      <p className="law-work__body">{p.short ?? p.built}</p>
+      <p className="law-work__links">
+        <a href={p.href} target="_blank" rel="noopener">View on GitHub{NEW_TAB}</a>
+        <button type="button" className="law-linkbtn" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((o) => !o)}>
+          {open ? "Show less" : "Learn more"}
+        </button>
+      </p>
+      <div id={bodyId} className="law-work__more" hidden={!open}>
+        <p className="law-work__body">{p.built}</p>
+        {p.architecture?.length ? (
+          <p className="law-work__arch"><span className="law-work__label">Systems used:</span> {p.architecture.join(", ")}.</p>
+        ) : null}
+        <p className="law-work__label">Key concepts</p>
+        <ul className="law-work__concepts">
+          {p.concepts.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+        {p.why ? <p className="law-work__why">{p.why}</p> : null}
+        {p.writeup ? <p className="law-work__links"><Link to={p.writeup}>Read the write-up</Link></p> : null}
+      </div>
+    </li>
   );
 }
 
@@ -68,7 +98,7 @@ export default function Home() {
           <h2 id="areas-h" className="law-section__title">Areas of interest</h2>
           <ul className="law-list">
             {AREAS.map((a) => (
-              <li key={a.title}><strong>{a.title}.</strong> <span className="law-list__note">{a.body}</span></li>
+              <li key={a.title}><strong>{a.title}</strong> <span className="law-list__note">{a.body}</span></li>
             ))}
           </ul>
         </section>
@@ -76,7 +106,12 @@ export default function Home() {
         <section id="education" className="law-section" aria-labelledby="education-h">
           <h2 id="education-h" className="law-section__title">Education</h2>
           {EDUCATION.map((e) => (
-            <p key={e.detail} className="law-line"><strong>{e.place}.</strong> {e.detail}</p>
+            <div key={e.place} className="law-edu">
+              <p className="law-edu__place"><strong>{e.place}</strong>, {e.faculty}</p>
+              <ul className="law-edu__awards">
+                {e.awards.map((a) => <li key={a}>{a}</li>)}
+              </ul>
+            </div>
           ))}
         </section>
 
@@ -84,7 +119,7 @@ export default function Home() {
           <ul className="law-exp">
             {EXPERIENCE.map((e) => (
               <li key={e.role} className="law-exp__item">
-                <p className="law-exp__head"><strong>{e.role}</strong>, {e.org}<span className="law-exp__dates">{e.dates}</span></p>
+                <p className="law-exp__head"><span><strong>{e.role}</strong>, {e.org}</span><span className="law-exp__dates">{e.dates}</span></p>
                 <p className="law-exp__body">{e.body}</p>
               </li>
             ))}
@@ -93,31 +128,7 @@ export default function Home() {
 
         <Fold id="projects" title="Projects">
           <ul className="law-work">
-            {selected.map((p) => (
-              <li key={p.slug} className="law-work__item">
-                <p className="law-work__area">{p.label}</p>
-                <h3 className="law-work__title">{p.name}</h3>
-                <p className="law-work__body">{p.short ?? p.built}</p>
-                <p className="law-work__links">
-                  <a className="law-work__repo" href={p.href} target="_blank" rel="noopener">View on GitHub{NEW_TAB}</a>
-                </p>
-                <details className="law-subfold">
-                  <summary>Learn more</summary>
-                  <div className="law-subfold__body">
-                    <p className="law-work__body">{p.built}</p>
-                    {p.architecture?.length ? (
-                      <p className="law-work__arch"><span className="law-work__label">Systems used:</span> {p.architecture.join(", ")}.</p>
-                    ) : null}
-                    <p className="law-work__label">Key concepts</p>
-                    <ul className="law-work__concepts">
-                      {p.concepts.map((c) => <li key={c}>{c}</li>)}
-                    </ul>
-                    {p.why ? <p className="law-work__why">{p.why}</p> : null}
-                    {p.writeup ? <p className="law-work__links"><Link className="law-work__repo" to={p.writeup}>Read the write-up</Link></p> : null}
-                  </div>
-                </details>
-              </li>
-            ))}
+            {selected.map((p) => <ProjectItem key={p.slug} p={p} />)}
           </ul>
         </Fold>
 

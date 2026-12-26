@@ -92,8 +92,8 @@ export default function PostPage() {
               <footer className="post-end">
                 <p className="post-end__title">Keep reading</p>
                 <nav className="post-end__grid" aria-label="More posts">
-                  {older ? <NavCard post={older} label="← Previous" /> : <span className="post-next--empty" />}
-                  {newer ? <NavCard post={newer} label="Next →" next /> : <span className="post-next--empty" />}
+                  {older ? <NavCard post={older} label="Previous" /> : <span className="post-next--empty" />}
+                  {newer ? <NavCard post={newer} label="Next" next /> : <span className="post-next--empty" />}
                 </nav>
               </footer>
             ) : null}
