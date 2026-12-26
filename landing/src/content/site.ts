@@ -43,12 +43,7 @@ export const AREAS = [
 ] as const;
 
 export const EDUCATION = [
-  {
-    place: "University of Waikato",
-    faculty: "Te Piringa Faculty of Law",
-    awards: ["Bachelor of Laws (LLB)", "Diploma in Law (DipLaw)"],
-    activities: "Waikato Students' Union, mooting and community law.",
-  },
+  { place: "University of Waikato", faculty: "Te Piringa Faculty of Law", awards: ["Bachelor of Laws (LLB)", "Diploma in Law (DipLaw)"] },
 ] as const;
 
 export const EXPERIENCE = [
@@ -64,21 +59,6 @@ export const EXPERIENCE = [
     dates: "2019 to 2025",
     body: "A series of fixed-term assignments for enterprise, SME and government clients in New Zealand and Australia, including Woolworths, Australia Post and Australian Government agencies. Work covered first-line helpdesk support and customer success functions: logging, triaging and resolving requests in ServiceNow within agreed service levels, Microsoft 365 user and account administration, password resets and account recovery subject to identity verification, and documented handover and escalation to resolver groups. Each assignment required rapid onboarding to the client's systems, processes and service level agreements.",
   },
-] as const;
-
-export const QUALIFICATIONS = [
-  { title: "Introduction to Cloud Architecture (micro-credential)", issuer: "Unitec, Te Pūkenga", year: "2025", body: "A 150-hour NZQA-listed micro-credential in the fundamentals of cloud architecture." },
-  { title: "Licence Controller Qualification (LCQ)", issuer: "NZ School of Food and Wine", year: "2026", body: "The qualification required under the Sale and Supply of Alcohol Act 2012 for duty manager certification, covering licensing obligations and host responsibility." },
-] as const;
-
-export const VOLUNTEERING = [
-  { role: "Teaching Assistant", org: "Ishanya India Foundation, Bengaluru", dates: "2025", body: "Supported classroom teaching and learning activities on a volunteer basis over nine months." },
-] as const;
-
-export const SKILLS = [
-  { title: "Regulatory and compliance", items: "Customer due diligence (KYC), AML/CFT procedures, handling of personal information, identity verification, record keeping and escalation." },
-  { title: "Research and writing", items: "Analysis of privacy, cyber security and scams regulation in New Zealand and Australia, written for a general professional audience." },
-  { title: "Technology", items: "Microsoft 365, Microsoft Entra ID, Active Directory, Intune, ServiceNow and SailPoint IdentityIQ." },
 ] as const;
 
 export type Project = {

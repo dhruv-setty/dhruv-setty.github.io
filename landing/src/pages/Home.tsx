@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
-import { ABOUT, AREAS, EDUCATION, EXPERIENCE, PROJECTS, QUALIFICATIONS, SITE, SKILLS, VOLUNTEERING, type Project } from "../content/site";
+import { ABOUT, AREAS, EDUCATION, EXPERIENCE, PROJECTS, SITE, type Project } from "../content/site";
 import { findPost } from "../content/posts";
 
 // Home is short and law focused (Dhruv, 2026-12-25): a visitor should get the point in 30 seconds.
@@ -17,6 +17,19 @@ const WRITING: readonly ({ slug: string } | { title: string; href: string })[] =
 
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
+function Fold({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="law-section law-section--fold" aria-labelledby={`${id}-h`}>
+      <details className="law-fold">
+        <summary className="law-fold__summary">
+          <h2 id={`${id}-h`} className="law-fold__title">{title}</h2>
+          <span className="law-fold__icon" aria-hidden="true" />
+        </summary>
+        <div className="law-fold__body">{children}</div>
+      </details>
+    </section>
+  );
+}
 
 function ProjectItem({ p }: { p: Project }) {
   const [open, setOpen] = useState(false);
@@ -98,13 +111,11 @@ export default function Home() {
               <ul className="law-edu__awards">
                 {e.awards.map((a) => <li key={a}>{a}</li>)}
               </ul>
-              <p className="law-edu__extra"><span className="law-edu__label">Activities:</span> {e.activities}</p>
             </div>
           ))}
         </section>
 
-        <section id="experience" className="law-section" aria-labelledby="experience-h">
-          <h2 id="experience-h" className="law-section__title">Experience</h2>
+        <Fold id="experience" title="Experience">
           <ul className="law-exp">
             {EXPERIENCE.map((e) => (
               <li key={e.role} className="law-exp__item">
@@ -113,47 +124,13 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </section>
+        </Fold>
 
-        <section id="volunteering" className="law-section" aria-labelledby="volunteering-h">
-          <h2 id="volunteering-h" className="law-section__title">Volunteering</h2>
-          <ul className="law-exp">
-            {VOLUNTEERING.map((v) => (
-              <li key={v.role} className="law-exp__item">
-                <p className="law-exp__head"><span><strong>{v.role}</strong>, {v.org}</span><span className="law-exp__dates">{v.dates}</span></p>
-                <p className="law-exp__body">{v.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="qualifications" className="law-section" aria-labelledby="qualifications-h">
-          <h2 id="qualifications-h" className="law-section__title">Qualifications</h2>
-          <ul className="law-exp">
-            {QUALIFICATIONS.map((q) => (
-              <li key={q.title} className="law-exp__item">
-                <p className="law-exp__head"><span><strong>{q.title}</strong>, {q.issuer}</span><span className="law-exp__dates">{q.year}</span></p>
-                <p className="law-exp__body">{q.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="skills" className="law-section" aria-labelledby="skills-h">
-          <h2 id="skills-h" className="law-section__title">Skills</h2>
-          <ul className="law-list">
-            {SKILLS.map((s) => (
-              <li key={s.title}><strong>{s.title}</strong> <span className="law-list__note">{s.items}</span></li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="projects" className="law-section" aria-labelledby="projects-h">
-          <h2 id="projects-h" className="law-section__title">Projects</h2>
+        <Fold id="projects" title="Projects">
           <ul className="law-work">
             {selected.map((p) => <ProjectItem key={p.slug} p={p} />)}
           </ul>
-        </section>
+        </Fold>
 
         {writing.length ? (
           <section id="writing" className="law-section" aria-labelledby="writing-h">
