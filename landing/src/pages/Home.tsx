@@ -26,7 +26,6 @@ export default function Home() {
             <p className="lt-contact__line">For internship, clerkship or research enquiries.</p>
             <ContactForm />
           </div>
-          <a className="lt-link" href={SITE.coffee} target="_blank" rel="noopener">Buy me a coffee{NEW_TAB}</a>
         </nav>
       </main>
       <Footer />

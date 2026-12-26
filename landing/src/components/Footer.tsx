@@ -1,7 +1,7 @@
 import { SITE } from "../content/site";
 
-// Professional footer: name and affiliation, LinkedIn and Buy me a coffee as text links, copyright line.
-const FOOTER_LINKS = SITE.contact.filter((c) => c.label === "LinkedIn" || c.label === "Buy me a coffee");
+// Professional footer: name and affiliation, LinkedIn as a text link, copyright line.
+const FOOTER_LINKS = SITE.contact.filter((c) => c.label === "LinkedIn");
 
 export default function Footer(_props: { icons?: boolean }) {
   return (
