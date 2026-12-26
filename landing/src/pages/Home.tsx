@@ -76,7 +76,7 @@ export default function Home() {
         <section id="education" className="law-section" aria-labelledby="education-h">
           <h2 id="education-h" className="law-section__title">Education</h2>
           {EDUCATION.map((e) => (
-            <p key={e.place} className="law-line"><strong>{e.place}.</strong> {e.detail}</p>
+            <p key={e.detail} className="law-line"><strong>{e.place}.</strong> {e.detail}</p>
           ))}
         </section>
 
