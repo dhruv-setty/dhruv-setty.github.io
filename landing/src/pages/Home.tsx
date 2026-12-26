@@ -7,9 +7,9 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "I am studying the Diploma in Law as a pathway to the Bachelor of Laws (LLB). My principal interest lies in the regulation of technology, and in particular in privacy, cyber security, and the obligations that organisations owe to the individuals whose information they hold.",
-  "Before commencing my legal studies, I spent six years in helpdesk and customer success roles, engaged by Randstad on fixed-term contracts for enterprise, SME and government clients across New Zealand and Australia. That work gave me a practical understanding of how access is granted, how identity is verified, and how incidents are escalated within large organisations. I currently work in customer services at NZ Post Retail, where I apply identity verification, AML/CFT and Privacy Act 2020 requirements in daily practice.",
-  "I welcome enquiries regarding internships, summer clerkships and research assistance.",
+  "I work in a frontline customer services role at NZ Post Retail, a position that sits close to regulatory risk. I carry out customer due diligence and identity verification under AML/CFT requirements, handle personal information in line with privacy obligations, and escalate unusual activity through the appropriate channels. The role has given me a working appreciation of how compliance controls operate at the point of service.",
+  "Before this, I spent six years in helpdesk and customer success roles, engaged by Randstad on fixed term contracts for enterprise, SME and government clients across New Zealand and Australia. That work centred on access management, identity verification and incident escalation, and gave me a practical understanding of how operational controls support an organisation’s wider risk and governance framework.",
+  "I am studying the Diploma in Law as a pathway to the Bachelor of Laws (LLB). My particular interest lies in regulatory risk, compliance and corporate governance, especially where these intersect with privacy and cyber security. I welcome enquiries regarding internships, summer clerkships and graduate opportunities in risk, compliance and regulatory practice, and in the governance of technology more broadly.",
 ];
 
 export default function Home() {
