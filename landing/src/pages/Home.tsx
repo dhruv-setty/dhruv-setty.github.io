@@ -81,9 +81,12 @@ export default function Home() {
         </section>
 
         <Fold id="experience" title="Experience">
-          <ul className="law-list">
+          <ul className="law-exp">
             {EXPERIENCE.map((e) => (
-              <li key={e.role}><strong>{e.role}, {e.org}.</strong> <span className="law-list__note">{e.body}</span></li>
+              <li key={e.role} className="law-exp__item">
+                <p className="law-exp__head"><strong>{e.role}</strong>, {e.org}<span className="law-exp__dates">{e.dates}</span></p>
+                <p className="law-exp__body">{e.body}</p>
+              </li>
             ))}
           </ul>
         </Fold>
@@ -99,7 +102,7 @@ export default function Home() {
                   <a className="law-work__repo" href={p.href} target="_blank" rel="noopener">View on GitHub{NEW_TAB}</a>
                 </p>
                 <details className="law-subfold">
-                  <summary>Details</summary>
+                  <summary>Learn more</summary>
                   <div className="law-subfold__body">
                     <p className="law-work__body">{p.built}</p>
                     {p.architecture?.length ? (

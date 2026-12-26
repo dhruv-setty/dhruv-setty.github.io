@@ -29,9 +29,9 @@ export const SITE = {
 } as const;
 
 // About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
-export const ABOUT = `I came to law after six years in IT support and service desk work across New Zealand and Australia. Much of that work turned on who could access what, and on whose authority. Those are legal questions as much as technical ones.
+export const ABOUT = `I came to the study of law after six years in helpdesk and customer success roles across New Zealand and Australia. Much of that work turned on who was entitled to access which systems and information, on whose authority, and what record was kept. In practice those are questions of legal obligation as much as technical administration.
 
-I am now studying towards a Bachelor of Laws (LLB), beginning with the Diploma in Law. I am particularly interested in data protection, breach response, and the regulatory gaps opened by AI-enabled fraud and impersonation.`;
+I am now studying towards a Bachelor of Laws (LLB) at Te Piringa Faculty of Law, beginning with the Diploma in Law. My particular interests are data protection, breach notification and response, and the regulatory gaps that AI-enabled fraud and impersonation have opened for organisations and the people whose information they hold.`;
 
 export const AREAS = [
   { title: "Governance, risk and compliance (GRC)", body: "Compliance frameworks, risk registers, controls assurance and board reporting." },
@@ -47,8 +47,18 @@ export const EDUCATION = [
 ] as const;
 
 export const EXPERIENCE = [
-  { role: "Customer Services", org: "NZ Post", body: "Identity verification and the handling of personal information under prescribed procedures." },
-  { role: "IT Support and Service Desk", org: "Contract roles, New Zealand and Australia", body: "Access administration and account security for clients including Woolworths, Australia Post and Australian Government agencies." },
+  {
+    role: "Customer Services",
+    org: "NZ Post Retail (PostShop)",
+    dates: "2026 to present",
+    body: "Front-of-counter service for NZ Post and Kiwibank retail banking products. The role requires customer identification and verification in accordance with Know Your Customer (KYC) and AML/CFT obligations, the collection and handling of personal information in line with the Privacy Act 2020, accurate transaction records, and the escalation of any matter outside standard procedure to the appropriate team.",
+  },
+  {
+    role: "Helpdesk and Customer Success",
+    org: "Randstad, fixed-term contracts",
+    dates: "2019 to 2025",
+    body: "A series of fixed-term assignments for enterprise, SME and government clients in New Zealand and Australia, including Woolworths, Australia Post and Australian Government agencies. Work covered first-line helpdesk support and customer success functions: logging, triaging and resolving requests in ServiceNow within agreed service levels, Microsoft 365 user and account administration, password resets and account recovery subject to identity verification, and documented handover and escalation to resolver groups. Each assignment required rapid onboarding to the client's systems, processes and service level agreements.",
+  },
 ] as const;
 
 export type Project = {

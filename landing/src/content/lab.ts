@@ -1,8 +1,8 @@
 // Service desk home lab work samples, shown as icon cards on Home.
 // Each card opens the full-size postcard (public/lab/*.png). Copy follows the bau-home-lab README.
 export const LAB = {
-  title: "Service Desk Home Lab",
-  intro: "Everyday service desk tasks, practised on a Samba Active Directory test domain and written up as runbooks. Lab only, not a production environment.",
+  title: "IT Support Home Lab",
+  intro: "Everyday helpdesk tasks, practised on a Samba Active Directory test domain and written up as runbooks. Lab only, not a production environment.",
   href: "https://github.com/dhruv-setty/bau-home-lab",
   linkText: "View the lab on GitHub",
 };
