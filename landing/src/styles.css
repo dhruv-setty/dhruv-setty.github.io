@@ -442,3 +442,16 @@ em, i, cite { font-style: normal; }
 .lt-contact[hidden] { display: none; }
 .lt-contact__line { color: var(--muted); margin: 0 0 0.5rem; font-size: 0.95rem; }
 .lt-contact .contact-form { max-width: none; }
+
+/* ---------- Professional single page (2026-12-26, v3) ---------- */
+.lt { max-width: 40rem; }
+.lt-about { text-align: left; margin-top: 3rem; }
+.lt-label { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule-strong); }
+.lt-about > p { font-family: var(--serif); font-size: clamp(1.05rem, 2.6vw, 1.18rem); line-height: 1.7; color: var(--ink); margin: 0 0 1rem; }
+.lt-list { list-style: none; margin: 0; padding: 0; }
+.lt-list > li { border-bottom: 1px solid var(--rule-strong); }
+.lt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; padding: 1rem 0; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.lt-row__name { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
+.lt-row__act { font-family: var(--sans); font-size: 0.9rem; color: var(--accent); }
+.lt-row:hover .lt-row__act, .lt-row:focus-visible .lt-row__act { text-decoration: underline; text-underline-offset: 3px; }
+.lt-list .lt-contact { border: 0; background: none; padding: 0 0 1.25rem; }
