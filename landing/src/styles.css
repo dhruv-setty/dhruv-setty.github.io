@@ -422,3 +422,8 @@ em, i, cite { font-style: normal; }
 .site-footer__inner { max-width: 66rem !important; padding-left: var(--gutter) !important; padding-right: var(--gutter) !important; }
 .site-footer__name { font-weight: 600; font-size: 1.05rem; }
 @media (max-width: 40rem) { .law-exp__dates { margin-left: 0; width: 100%; } }
+.law-edu__extra { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.98rem; }
+.law-edu__label { color: var(--ink); font-weight: 600; }
+.law-exp__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: baseline; }
+.law-exp__dates { margin-left: 0; }
+@media (max-width: 40rem) { .law-exp__head { grid-template-columns: minmax(0, 1fr); } }
