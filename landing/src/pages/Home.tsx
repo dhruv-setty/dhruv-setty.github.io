@@ -7,9 +7,8 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "I am a Customer Service Officer at NZ Post Retail, in a frontline retail financial services role that sits close to regulatory risk. I conduct customer due diligence and identity verification in accordance with AML/CFT obligations, manage personal information consistent with privacy principles, and escalate unusual transactions and identity discrepancies through prescribed reporting lines.",
-  "Before this, I spent six years in helpdesk and customer success roles, engaged by Randstad on fixed term contracts for enterprise, SME and public sector clients across New Zealand and Australia. That work operated within established control frameworks for access management, incident escalation and record keeping, and gave me a practical understanding of how operational controls support governance and assurance.",
-  "I am undertaking the Diploma in Law at Te Piringa Faculty of Law as a pathway to the Bachelor of Laws. I am seeking to develop a practice in regulatory risk, compliance and corporate governance, with particular interest in privacy, data protection and cyber security. I welcome enquiries regarding internships, summer clerkships and graduate opportunities.",
+  "Hello, I’m Dhruv. My focus is governance, risk and compliance (GRC), with a particular interest in security assurance for government and defence, including IRAP assessments and the Defence Industry Security Program (DISP).",
+  "I am studying the Diploma in Law at Te Piringa Faculty of Law, University of Waikato, and work as a Customer Service Officer at NZ Post, where compliance controls apply at every transaction. Before that, I spent six years in IT on helpdesk and customer success contracts across New Zealand and Australia.",
 ];
 
 export default function Home() {
