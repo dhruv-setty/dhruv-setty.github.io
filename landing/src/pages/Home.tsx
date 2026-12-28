@@ -7,8 +7,11 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "Hello, I’m Dhruv. My focus is governance, risk and compliance (GRC), with a particular interest in security assurance for government and defence, including IRAP assessments and the Defence Industry Security Program (DISP).",
-  "I am studying the Diploma in Law at Te Piringa Faculty of Law, University of Waikato, and work as a Customer Service Officer at NZ Post, where compliance controls apply at every transaction. Before that, I spent six years in IT on helpdesk and customer success contracts across New Zealand and Australia.",
+  "I am a law student at the University of Waikato, with a focus on regulatory law and technology.",
+  "My interest lies in how the law governs technology, in particular privacy and data protection under the Privacy Act 2020 and the GDPR, cyber security and access control obligations, digital identity, and the accountability of AI systems.",
+  "Before studying law, I spent six years in IT helpdesk and customer success roles, engaged through Randstad for enterprise and government clients. I have also built identity and access management labs covering access reviews, segregation of duties and the production of audit evidence. That work showed me how organisations demonstrate compliance in practice, and it informs the perspective I bring to my legal studies.",
+  "I currently work as a Customer Service Officer at NZ Post, where identity verification, accurate record keeping and appropriate escalation form part of daily practice.",
+  "I welcome enquiries regarding legal internships, clerkships and compliance roles at the intersection of law and technology.",
 ];
 
 export default function Home() {
