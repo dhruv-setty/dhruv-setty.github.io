@@ -7,9 +7,9 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "I work in a frontline customer services role at NZ Post Retail, a position that sits close to regulatory risk. I carry out customer due diligence and identity verification under AML/CFT requirements, handle personal information in line with privacy obligations, and escalate unusual activity through the appropriate channels. The role has given me a working appreciation of how compliance controls operate at the point of service.",
-  "Before this, I spent six years in helpdesk and customer success roles, engaged by Randstad on fixed term contracts for enterprise, SME and government clients across New Zealand and Australia. That work centred on access management, identity verification and incident escalation, and gave me a practical understanding of how operational controls support an organisation’s wider risk and governance framework.",
-  "I am studying the Diploma in Law as a pathway to the Bachelor of Laws (LLB). My particular interest lies in regulatory risk, compliance and corporate governance, especially where these intersect with privacy and cyber security. I welcome enquiries regarding internships, summer clerkships and graduate opportunities in risk, compliance and regulatory practice, and in the governance of technology more broadly.",
+  "I am a Customer Service Officer at NZ Post Retail, in a frontline retail financial services role that sits close to regulatory risk. I conduct customer due diligence and identity verification in accordance with AML/CFT obligations, manage personal information consistent with privacy principles, and escalate unusual transactions and identity discrepancies through prescribed reporting lines.",
+  "Before this, I spent six years in helpdesk and customer success roles, engaged by Randstad on fixed term contracts for enterprise, SME and public sector clients across New Zealand and Australia. That work operated within established control frameworks for access management, incident escalation and record keeping, and gave me a practical understanding of how operational controls support governance and assurance.",
+  "I am undertaking the Diploma in Law at Te Piringa Faculty of Law as a pathway to the Bachelor of Laws. I am seeking to develop a practice in regulatory risk, compliance and corporate governance, with particular interest in privacy, data protection and cyber security. I welcome enquiries regarding internships, summer clerkships and graduate opportunities.",
 ];
 
 export default function Home() {
@@ -18,6 +18,7 @@ export default function Home() {
     <>
       <main id="main" className="lt">
         <header className="lt-head">
+          <img className="lt-photo" src={SITE.photo.src} srcSet={`${SITE.photo.src} 1x, /dhruv@2x.webp 2x`} alt={SITE.photo.alt} width={SITE.photo.width} height={SITE.photo.height} />
           <h1 className="lt-name">{SITE.name}</h1>
           <p className="lt-byline">Law Student, Te Piringa Faculty of Law, University of Waikato</p>
         </header>
@@ -38,7 +39,7 @@ export default function Home() {
             {SITE.resume ? (
               <li>
                 <a className="lt-row" href={SITE.resume} target="_blank" rel="noopener">
-                  <span className="lt-row__name">Curriculum vitae</span><span className="lt-row__act">Download PDF</span>{NEW_TAB}
+                  <span className="lt-row__name">Curriculum vitae</span><span className="lt-row__act">View PDF</span>{NEW_TAB}
                 </a>
               </li>
             ) : null}

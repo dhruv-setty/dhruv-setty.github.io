@@ -47,7 +47,7 @@ export const EDUCATION = [
 
 export const EXPERIENCE = [
   {
-    role: "Customer Services",
+    role: "Customer Service Officer",
     org: "NZ Post Retail (PostShop)",
     dates: "2026 to present",
     body: "Front-of-counter service for NZ Post and Kiwibank retail banking products. The role requires customer identification and verification in accordance with Know Your Customer (KYC) and AML/CFT obligations, the collection and handling of personal information in line with the Privacy Act 2020, accurate transaction records, and the escalation of any matter outside standard procedure to the appropriate team.",
