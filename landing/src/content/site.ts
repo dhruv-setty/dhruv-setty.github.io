@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Dhruv Setty",
-  positioning: "Hospitality Professional \u00b7 Back of House, COGS and Food Costing",
-  affiliation: "Hamilton, Waikato",
+  positioning: "Hospitality Operations Supervisor",
+  affiliation: "Auckland, New Zealand",
   intro:
     "Hospitality professional with five and a half years in a full service restaurant, cafe and eatery group, moving from senior barista to shift supervisor and assistant cafe manager. My focus is back of house: mise en place, \u00e0 la carte prep, cost of goods sold, inventory control and food costing.",
   url: "https://dhruv-setty.github.io",
