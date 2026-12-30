@@ -1,12 +1,12 @@
 export const SITE = {
   name: "Dhruv Setty",
-  positioning: "Law Student \u00b7 Privacy, Cyber Security and Technology Regulation",
-  affiliation: "University of Waikato, Hamilton",
+  positioning: "Hospitality Professional \u00b7 Back of House, COGS and Food Costing",
+  affiliation: "Hamilton, Waikato",
   intro:
-    "Law student at Te Piringa Faculty of Law, University of Waikato. My interest is in how the law responds to technology: privacy, cyber security, and the obligations organisations owe when their systems are misused.",
+    "Hospitality professional with five and a half years in a full service restaurant, cafe and eatery group, moving from senior barista to shift supervisor and assistant cafe manager. My focus is back of house: mise en place, \u00e0 la carte prep, cost of goods sold, inventory control and food costing.",
   url: "https://dhruv-setty.github.io",
   description:
-    "Dhruv Setty is a law student at Te Piringa Faculty of Law, University of Waikato, New Zealand, with an interest in privacy, cyber security and technology regulation in New Zealand and Australia.",
+    "Dhruv Setty is a hospitality professional in Hamilton, New Zealand, with experience in back of house operations, COGS, inventory management and food costing across a full service restaurant, cafe and eatery group.",
   linkedin: "https://www.linkedin.com/in/dhruv--setty",
   contact: [
     { label: "GitHub", text: "GitHub", href: "https://github.com/dhruv-setty", icon: "/icons/github.svg" },
@@ -28,9 +28,9 @@ export const SITE = {
 } as const;
 
 // About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
-export const ABOUT = `I came to the study of law after six years in helpdesk and customer success roles across New Zealand and Australia. Much of that work turned on who was entitled to access which systems and information, on whose authority, and what record was kept. In practice those are questions of legal obligation as much as technical administration.
+export const ABOUT = `I spent five and a half years with Ahaar New Zealand Limited, a hospitality group running Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery. I started on the coffee bar as a senior barista, stepped up to shift supervisor, and finished as assistant cafe manager.
 
-I am now studying towards a Bachelor of Laws (LLB) at Te Piringa Faculty of Law, beginning with the Diploma in Law. My particular interests are data protection, breach notification and response, and the regulatory gaps that AI-enabled fraud and impersonation have opened for organisations and the people whose information they hold.`;
+Most of my work sits in back of house. I prep mise en place, plate à la carte dishes on the line, and keep service orders and covers moving through busy periods. On the cost side, I track COGS against sales, run stock control and FIFO rotation, and cost recipes so every plate holds its margin. I hold the Licence Controller Qualification and work to the Food Control Plan and HACCP.`;
 
 export const AREAS = [
   { title: "Governance, risk and compliance (GRC)", body: "Compliance frameworks, risk registers, controls assurance and board reporting." },
