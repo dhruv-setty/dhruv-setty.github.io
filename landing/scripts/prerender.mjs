@@ -37,18 +37,17 @@ for (const url of routes()) {
     `<meta property="og:image" content="${siteUrl}${covers[meta.path] || "/og-card.png"}" />`,
     `<meta property="og:image:width" content="${covers[meta.path] ? 1200 : 1280}" />`,
     `<meta property="og:image:height" content="${covers[meta.path] ? 675 : 640}" />`,
-    `<meta property="og:image:alt" content="${esc(covers[meta.path] ? meta.title : "Dhruv Setty, Law Student, Privacy, Cyber Security and Technology Regulation")}" />`,
+    `<meta property="og:image:alt" content="${esc(covers[meta.path] ? meta.title : "Dhruv Setty, Hospitality Operations Supervisor")}" />`,
     meta.path === "/"
       ? `<script type="application/ld+json">${JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Dhruv Setty",
-          jobTitle: "Law Student, Privacy, Cyber Security and Technology Regulation",
-          affiliation: { "@type": "CollegeOrUniversity", name: "University of Waikato" },
-          knowsAbout: ["Privacy law", "Data protection", "Technology regulation", "AI governance", "Cybersecurity law", "Digital identity", "Compliance"],
+          jobTitle: "Hospitality Operations Supervisor",
+          knowsAbout: ["Hospitality operations", "Back of house", "Cost of goods sold", "Inventory management", "Food costing", "Food safety", "Seafood", "Beverage service", "Gastronomy"],
           url: siteUrl,
           image: `${siteUrl}/dhruv.webp`,
-          address: { "@type": "PostalAddress", addressLocality: "Hamilton", addressCountry: "NZ" },
+          address: { "@type": "PostalAddress", addressLocality: "Auckland", addressCountry: "NZ" },
           sameAs: ["https://github.com/dhruv-setty", "https://www.linkedin.com/in/dhruv--setty"],
         })}</script>`
       : "",
