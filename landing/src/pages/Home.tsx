@@ -7,11 +7,11 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "I am a hospitality operations professional with over five years' experience in full service restaurant and cafe operations, progressing from senior barista to shift supervisor and assistant cafe manager.",
-  "My experience is with Ahaar, a multi-venue hospitality group operating Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery. As Assistant Cafe Manager, I supported the day-to-day running of the venue, leading front and back of house teams through service, upholding standards and supporting the manager on compliance and cost control.",
-  "Before that, as Shift Supervisor and second in charge, I ran shifts across the floor and kitchen, worked the line on \u00e0 la carte service and managed mise en place, FIFO stock rotation and cost of goods sold. I work to HACCP-based food safety systems and hold qualifications in licensed premises management and seafood processing.",
-  "I am now looking for a supervisor, assistant manager or back of house leadership role with a venue or group that values consistent product, strong service and sound business operations. I am open to relocation and to opportunities internationally. My aim is to grow into venue management, with increasing responsibility for operational performance, cost control and team leadership.",
-  "My professional interests are seafood-led menus, wine pairing and concept venues, where food, wine, service and space come together as one clear offer. On the business side, I am interested in how strong systems, costing and menu design turn a good concept into a profitable and sustainable venue.",
+  "I work in hospitality operations, with more than five years in restaurant and cafe service. I started as a senior barista and moved through shift supervisor to assistant cafe manager.",
+  "All of that time has been with Ahaar, a group running Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery. As assistant cafe manager I helped run the venue day to day. I led the front and back of house teams through service, kept standards consistent and supported the manager on compliance and costs.",
+  "As shift supervisor I was second in charge. I ran shifts on the floor and in the kitchen, worked the line during \u00e0 la carte service, and looked after prep, stock rotation and food cost. I have HACCP food safety training, a licensed premises qualification and a certificate in seafood processing.",
+  "I am looking for a supervisor, assistant manager or back of house role, and I am open to relocating, including overseas. Longer term, I want to run a venue.",
+  "My interests are menus built around seafood, wine pairing and concept venues. I care as much about how a venue runs as a business as I do about what goes on the plate.",
 ];
 
 export default function Home() {
