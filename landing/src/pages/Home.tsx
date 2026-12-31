@@ -7,12 +7,11 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "Hospitality operations supervisor with over five years' experience across full service restaurant, cafe and eatery operations. My background is with Ahaar New Zealand Limited, operator of Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery, with sites in Marlborough and Auckland, and formerly Hamilton. The group's operations span wholesale production, made-to-order service, catering and onsite kitchen operations.",
-  "I progressed from senior barista to shift supervisor and assistant cafe manager, gaining hands-on experience across front and back of house. I have led floor and kitchen teams through high volume service, managing ticket flow, covers and service standards.",
-  "My core strength is back of house operations, including mise en place, \u00e0 la carte production on the line and station readiness for service. On the commercial side, I manage cost of goods sold (COGS) against revenue, inventory control, FIFO stock rotation, and recipe and menu costing to protect gross profit.",
-  "Compliance underpins how I operate. I work to a Food Control Plan under the Food Act 2014 and to HACCP principles, and hold the Licence Controller Qualification (LCQ) for host responsibility on licensed premises. I also hold the National Certificate in Seafood Processing, covering knife skills, hygiene, sanitation and the safe handling of seafood product.",
-  "My professional interests are seafood, beverage and gastronomy: provenance and handling from catch to plate, coffee and beverage programmes, and menu development that balances quality with food cost.",
-  "Open to hospitality supervisor, assistant manager and back of house opportunities.",
+  "I am a hospitality operations professional with over five years' experience in full service restaurant and cafe operations, progressing from senior barista to shift supervisor and assistant cafe manager.",
+  "My experience is with Ahaar New Zealand Limited, a multi-venue group operating Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery across Marlborough and Auckland, and formerly Hamilton. As Assistant Cafe Manager, I supported the day-to-day running of the venue, leading front and back of house teams through service, upholding standards and supporting the manager on compliance and cost control.",
+  "Before that, as Shift Supervisor and second in charge, I ran shifts across the floor and kitchen, worked the line on \u00e0 la carte service and managed mise en place, FIFO stock rotation and COGS. I work to a Food Control Plan and HACCP principles, and hold the Licence Controller Qualification (LCQ) and the National Certificate in Seafood Processing.",
+  "I am now looking for a supervisor, assistant manager or back of house leadership role with a venue or group that values consistent product, strong service and sound business operations. My aim is to grow into venue management, with increasing responsibility for operational performance, cost control and team leadership.",
+  "My professional interests sit across cuisine, concept venues and business operations. I am drawn to seafood-led and produce-driven menus, considered beverage programmes, and concept venues where food, drinks, service and space work together as one clear offer. On the business side, I am interested in how strong systems, costing and menu engineering turn a good concept into a profitable and sustainable venue.",
 ];
 
 export default function Home() {
