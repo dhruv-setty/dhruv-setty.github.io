@@ -8,7 +8,7 @@ const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
   "Hospitality operations, run well. I bring more than five years of restaurant and cafe experience, from the coffee machine to the pass, with a steady hand on both service and the numbers behind it.",
-  "I built that experience with Ahaar, the group behind Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery, rising from senior barista to shift supervisor and then assistant cafe manager. Along the way I have led front and back of house teams through busy services, worked the line on \u00e0 la carte, and kept prep, stock and food cost under control.",
+  "I built that experience with Ahaar, the group behind Coffee Since Yesterday and Raffies Cafe & Eatery, rising from senior barista to shift supervisor and then assistant cafe manager. Along the way I have led front and back of house teams through busy services, worked the line on \u00e0 la carte, and kept prep, stock and food cost under control.",
   "I run service to HACCP food safety standards and hold a licensed premises qualification and a certificate in seafood processing.",
   "What I offer an operator is simple: consistent product, a team that knows what good looks like, and costs kept in check.",
   "My focus is seafood, wine pairing and concept venues. The places with a clear idea that guests remember and come back for.",
