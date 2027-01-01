@@ -7,11 +7,12 @@ import { SITE } from "../content/site";
 const NEW_TAB = <span className="visually-hidden"> (opens in a new tab)</span>;
 
 const ABOUT = [
-  "I work in hospitality operations, with more than five years in restaurant and cafe service. I started as a senior barista and moved through shift supervisor to assistant cafe manager.",
-  "All of that time has been with Ahaar, a group running Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery. As assistant cafe manager I helped run the venue day to day. I led the front and back of house teams through service, kept standards consistent and supported the manager on compliance and costs.",
-  "As shift supervisor I was second in charge. I ran shifts on the floor and in the kitchen, worked the line during \u00e0 la carte service, and looked after prep, stock rotation and food cost. I have HACCP food safety training, a licensed premises qualification and a certificate in seafood processing.",
-  "I am looking for a supervisor, assistant manager or back of house role, and I am open to relocating, including overseas. Longer term, I want to run a venue.",
-  "My interests are menus built around seafood, wine pairing and concept venues. I care as much about how a venue runs as a business as I do about what goes on the plate.",
+  "Hospitality operations, run well. I bring more than five years of restaurant and cafe experience, from the coffee machine to the pass, with a steady hand on both service and the numbers behind it.",
+  "I built that experience with Ahaar, the group behind Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery, rising from senior barista to shift supervisor and then assistant cafe manager. Along the way I have led front and back of house teams through busy services, worked the line on \u00e0 la carte, and kept prep, stock and food cost under control.",
+  "I run service to HACCP food safety standards and hold a licensed premises qualification and a certificate in seafood processing.",
+  "What I offer an operator is simple: consistent product, a team that knows what good looks like, and costs kept in check.",
+  "My focus is seafood, wine pairing and concept venues. The places with a clear idea that guests remember and come back for.",
+  "I am open to supervisor, assistant manager and back of house roles, and happy to relocate, in New Zealand or overseas. If you have a venue that fits, get in touch.",
 ];
 
 export default function Home() {
