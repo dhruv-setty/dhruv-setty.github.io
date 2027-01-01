@@ -28,7 +28,7 @@ export const SITE = {
 } as const;
 
 // About, as short paragraphs (split on blank lines). Kept short so a visitor can read it in seconds.
-export const ABOUT = `I spent five and a half years with Ahaar New Zealand Limited, a hospitality group running Coffee Since Yesterday, Cilantro and Raffies Cafe & Eatery. I started on the coffee bar as a senior barista, stepped up to shift supervisor, and finished as assistant cafe manager.
+export const ABOUT = `I spent five and a half years with Ahaar New Zealand Limited, a hospitality group running Coffee Since Yesterday and Raffies Cafe & Eatery. I started on the coffee bar as a senior barista, stepped up to shift supervisor, and finished as assistant cafe manager.
 
 Most of my work sits in back of house. I prep mise en place, plate à la carte dishes on the line, and keep service orders and covers moving through busy periods. On the cost side, I track COGS against sales, run stock control and FIFO rotation, and cost recipes so every plate holds its margin. I hold the Licence Controller Qualification and work to the Food Control Plan and HACCP.`;
 
