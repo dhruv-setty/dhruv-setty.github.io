@@ -12,7 +12,7 @@ const ABOUT = [
   "I run service to HACCP food safety standards and hold a licensed premises qualification and a certificate in seafood processing.",
   "What I offer an operator is simple: consistent product, a team that knows what good looks like, and costs kept in check.",
   "My focus is seafood, wine pairing and concept venues. The places with a clear idea that guests remember and come back for.",
-  "I am open to supervisor, assistant manager and back of house roles, and happy to relocate, in New Zealand or overseas. If you have a venue that fits, get in touch.",
+  "I am open to supervisor, assistant manager and back of house roles, and happy to relocate, in New Zealand and across Australia. If you have a venue that fits, get in touch.",
 ];
 
 export default function Home() {
